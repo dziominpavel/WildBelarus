@@ -1,0 +1,469 @@
+WB.App = (function () {
+  var state = WB.Filters.defaultState();
+  var places = [];
+  var visible = [];
+  var hero = null;
+  var lastFocus = null;
+  var toastTimer = null;
+  var toastUndo = null;
+  var mobileView = "atlas";
+  var lastFitKey = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var store = WB.PersonalStore;
+
+  function placeById(id) {
+    return places.filter(function (p) { return p.id === id; })[0] || null;
+  }
+
+  function invalidateHero() { state.heroOverrideId = null; }
+
+  function syncScenarioPills() {
+    document.querySelectorAll("[data-scenario]").forEach(function (btn) {
+      var k = btn.getAttribute("data-scenario");
+      var active = false;
+      if (k === "all") active = !state.sundayOnly && state.distanceRing === "all" && state.myFilter === "none";
+      if (k === "sunday") active = state.sundayOnly;
+      if (k === "near") active = state.distanceRing === "le100";
+      if (k === "want") active = state.myFilter === "want";
+      if (k === "been") active = state.myFilter === "visited";
+      btn.classList.toggle("is-active", active);
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    $("counterWant").classList.toggle("is-active", state.myFilter === "want");
+    $("counterWant").classList.toggle("active", state.myFilter === "want");
+    $("counterBeen").classList.toggle("is-active", state.myFilter === "visited");
+    $("counterBeen").classList.toggle("active", state.myFilter === "visited");
+    $("showHiddenBtn").textContent = state.myFilter === "hidden" ? "Скрытые показаны" : "Только скрытые";
+    $("showHiddenBtn").classList.toggle("is-want", state.myFilter === "hidden");
+  }
+
+  function renderChrome() {
+    var counts = store.counts();
+    $("countWant").textContent = counts.want;
+    $("countBeen").textContent = counts.visited;
+    $("myCounts").textContent = "Хочу: " + counts.want + " · Был: " + counts.visited + " · Скрыто: " + counts.hidden;
+    var hiddenToggle = $("hiddenToggle");
+    if (hiddenToggle) {
+      hiddenToggle.textContent = "Скрыто: " + counts.hidden;
+      hiddenToggle.style.display = counts.hidden ? "" : "none";
+      hiddenToggle.setAttribute("aria-pressed", String(state.myFilter === "hidden"));
+    }
+    var st = store.getState();
+    $("lastExportText").textContent = st.lastExportAt
+      ? "Последний экспорт: " + new Date(st.lastExportAt).toLocaleString("ru-RU") + "."
+      : "Резервная копия ещё не делалась.";
+    var due = store.reminderDue();
+    $("backupDot").hidden = !due;
+    $("backupReminder").hidden = !due;
+    $("storageWarning").hidden = store.isStorageOk();
+    $("restoreSnapshotBtn").hidden = !store.hasSnapshot();
+  }
+
+  function renderAll() {
+    visible = WB.Filters.apply(places, state, store);
+    hero = WB.Filters.chooseHero(visible, state, store);
+
+    WB.Render.buildChips(state);
+    syncScenarioPills();
+    renderChrome();
+
+    var tiles = $("tiles");
+    tiles.classList.toggle("compact", state.viewMode === "compact");
+    $("emptyState").hidden = visible.length > 0;
+    WB.Render.renderTiles(tiles, visible, hero, state, store);
+
+    var totalVisible = places.filter(function (p) { return !store.get(p.id).hidden; }).length;
+    if ($("shownCount")) $("shownCount").textContent = visible.length;
+    if ($("totalCount")) $("totalCount").textContent = totalVisible;
+    if ($("activeHint")) $("activeHint").textContent = state.myFilter === "hidden" ? "режим «Скрытые»" : "режим «Атлас»";
+    var activeFilterCount = state.regions.length + state.categories.length + state.features.length +
+      (state.distanceRing !== "all" ? 1 : 0) + (state.sundayOnly ? 1 : 0) + (state.myFilter !== "none" ? 1 : 0) + (state.query ? 1 : 0);
+    var fBadge = $("fBadge");
+    if (fBadge) { fBadge.textContent = activeFilterCount; fBadge.style.display = activeFilterCount ? "" : "none"; }
+    var resetLink = $("resetLink");
+    if (resetLink) resetLink.style.display = activeFilterCount ? "" : "none";
+
+    $("appShell").classList.toggle("map-only", state.viewMode === "map");
+    $("appShell").classList.toggle("mode-map", state.viewMode === "map");
+    document.querySelectorAll("[data-view]").forEach(function (b) {
+      var v = b.getAttribute("data-view");
+      var active = v === "tiles" ? state.viewMode !== "map" : state.viewMode === "map";
+      b.classList.toggle("is-active", active);
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    var compactBtn = $("compactToggle");
+    if (compactBtn) {
+      compactBtn.setAttribute("aria-pressed", String(state.viewMode === "compact"));
+      compactBtn.classList.toggle("is-want", state.viewMode === "compact");
+    }
+
+    if (WB.MapView.isReady()) {
+      WB.MapView.setPlaces(visible, store, state.selectedId || (hero && hero.id));
+      WB.MapView.setRing(state.distanceRing);
+      var fitKey = visible.map(function (p) { return p.id; }).join(",") + "|" + state.viewMode + "|" + (window.innerWidth > 900 ? "d" : "m");
+      if (fitKey !== lastFitKey) {
+        lastFitKey = fitKey;
+        WB.MapView.fitPlaces(visible);
+      }
+      WB.MapView.invalidate();
+    }
+  }
+
+  function showToast(text, undoFn) {
+    var toast = $("toast");
+    $("toastText").textContent = text;
+    var btn = $("toastAction");
+    toastUndo = undoFn || null;
+    btn.hidden = !undoFn;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; toastUndo = null; }, 6000);
+  }
+
+  $("toastAction").addEventListener("click", function () {
+    if (toastUndo) { var fn = toastUndo; toastUndo = null; fn(); }
+    $("toast").hidden = true;
+  });
+
+  function openDetail(id) {
+    var place = placeById(id);
+    if (!place) return;
+    state.selectedId = id;
+    lastFocus = document.activeElement;
+    var card = $("detailCard");
+    card.innerHTML = WB.Render.detailHTML(place, store.get(id));
+    var backdrop = $("detailBackdrop");
+    backdrop.hidden = false;
+    requestAnimationFrame(function () { backdrop.classList.add("open"); });
+    var md = $("mDate"), mn = $("mNote");
+    if (md) md.addEventListener("change", function () { store.setVisitedFields(id, md.value, mn ? mn.value : ""); renderChrome(); });
+    if (mn) mn.addEventListener("input", function () { store.setVisitedFields(id, md ? md.value : "", mn.value); renderChrome(); });
+    WB.MapView.setSelected(id);
+    WB.MapView.focusPlace(id);
+    var closeBtn = card.querySelector("[data-action='close']");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeDetail() {
+    var backdrop = $("detailBackdrop");
+    backdrop.classList.remove("open");
+    setTimeout(function () { backdrop.hidden = true; }, 180);
+    state.selectedId = null;
+    WB.MapView.setSelected(null);
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+
+  function refreshDetailIfOpen(id) {
+    if (!$("detailBackdrop").hidden && state.selectedId === id) openDetail(id);
+  }
+
+  function doHide(id, fromDetail) {
+    var prev = Object.assign({}, store.get(id));
+    store.setHidden(id, true);
+    if (fromDetail) closeDetail();
+    renderAll();
+    showToast("Место скрыто и больше не показывается.", function () {
+      store.setStatus(id, prev.status);
+      if (prev.status === "visited") store.setVisitedFields(id, prev.visitedDate, prev.note);
+      store.setHidden(id, false);
+      renderAll();
+      refreshDetailIfOpen(id);
+    });
+  }
+
+  function copyCoords(place) {
+    var text = place.coords[0] + "," + place.coords[1];
+    function done() { showToast("Координаты скопированы: " + text); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var actionEl = ev.target.closest("[data-action]");
+    if (actionEl) {
+      var action = actionEl.getAttribute("data-action");
+      var id = actionEl.getAttribute("data-id");
+      if (action === "open") { openDetail(id); return; }
+      if (action === "close") { closeDetail(); return; }
+      if (action === "set-status") {
+        store.setStatus(id, actionEl.getAttribute("data-status") || "none");
+        renderAll(); refreshDetailIfOpen(id); return;
+      }
+      if (action === "want") {
+        var cur = store.get(id).status;
+        store.setStatus(id, cur === "want" ? "none" : "want");
+        renderAll(); refreshDetailIfOpen(id); return;
+      }
+      if (action === "been") {
+        var cur2 = store.get(id).status;
+        store.setStatus(id, cur2 === "visited" ? "none" : "visited");
+        renderAll(); refreshDetailIfOpen(id); return;
+      }
+      if (action === "hide") { doHide(id, state.selectedId === id && !$("detailBackdrop").hidden); return; }
+      if (action === "unhide") {
+        store.setHidden(id, false);
+        renderAll(); refreshDetailIfOpen(id);
+        showToast("Место возвращено в каталог.");
+        return;
+      }
+      if (action === "copy") { var p = placeById(id); if (p) copyCoords(p); return; }
+      if (action === "save-visited") {
+        var d = $("visitedDateInput"), n = $("visitedNoteInput");
+        store.setVisitedFields(id, d ? d.value : "", n ? n.value : "");
+        renderAll(); refreshDetailIfOpen(id);
+        showToast("Дата и заметка сохранены локально.");
+        return;
+      }
+      if (action === "shuffle") {
+        var next = WB.Filters.nextHeroCandidate(visible, state, store, hero ? hero.id : null);
+        if (next) { state.heroOverrideId = next; renderAll(); }
+        return;
+      }
+    }
+
+    var chip = ev.target.closest("[data-chip-kind]");
+    if (chip) {
+      var kind = chip.getAttribute("data-chip-kind");
+      var value = chip.getAttribute("data-chip-value");
+      if (kind === "distance") state.distanceRing = value;
+      else {
+        var arr = state[kind === "region" ? "regions" : kind === "category" ? "categories" : "features"];
+        var i = arr.indexOf(value);
+        if (i >= 0) arr.splice(i, 1); else arr.push(value);
+      }
+      invalidateHero();
+      renderAll();
+      return;
+    }
+
+    var scenario = ev.target.closest("[data-scenario]");
+    if (scenario) {
+      var s = scenario.getAttribute("data-scenario");
+      if (s === "all") { state.sundayOnly = false; state.distanceRing = "all"; state.myFilter = "none"; }
+      if (s === "sunday") state.sundayOnly = !state.sundayOnly;
+      if (s === "near") state.distanceRing = state.distanceRing === "le100" ? "all" : "le100";
+      if (s === "want") state.myFilter = state.myFilter === "want" ? "none" : "want";
+      if (s === "been") state.myFilter = state.myFilter === "visited" ? "none" : "visited";
+      invalidateHero();
+      renderAll();
+      return;
+    }
+
+    var viewBtn = ev.target.closest("[data-view]");
+    if (viewBtn) {
+      state.viewMode = viewBtn.getAttribute("data-view");
+      renderAll();
+      return;
+    }
+
+    var mobileBtn = ev.target.closest("[data-mobile]");
+    if (mobileBtn) {
+      mobileView = mobileBtn.getAttribute("data-mobile");
+      document.querySelectorAll("[data-mobile]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-mobile") === mobileView);
+      });
+      var shell = $("appShell");
+      shell.classList.toggle("mobile-map", mobileView === "map");
+      shell.classList.toggle("mobile-atlas", mobileView !== "map");
+      if (mobileView === "filters") {
+        $("filtersPanel").hidden = false;
+        $("filtersPanel").classList.add("open");
+        $("filtersToggle").setAttribute("aria-expanded", "true");
+        $("panel").scrollTop = 0;
+      }
+      WB.MapView.invalidate();
+      renderAll();
+      return;
+    }
+
+    if (!ev.target.closest("#myPlacesPop") && !ev.target.closest("#myPlacesBtn")) {
+      $("myPlacesPop").hidden = true;
+      $("myPlacesBtn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      if (!$("detailBackdrop").hidden) closeDetail();
+      $("myPlacesPop").hidden = true;
+    }
+  });
+
+  $("detailBackdrop").addEventListener("click", function (ev) {
+    if (ev.target === $("detailBackdrop")) closeDetail();
+  });
+
+  document.addEventListener("mouseover", function (ev) {
+    var tile = ev.target.closest("[data-tile-id]");
+    if (tile) WB.MapView.setSelected(tile.getAttribute("data-tile-id"));
+  });
+  document.addEventListener("mouseout", function (ev) {
+    var tile = ev.target.closest("[data-tile-id]");
+    if (tile && !tile.contains(ev.relatedTarget)) WB.MapView.setSelected(state.selectedId);
+  });
+
+  var searchTimer = null;
+  $("searchInput").addEventListener("input", function (ev) {
+    clearTimeout(searchTimer);
+    var value = ev.target.value;
+    searchTimer = setTimeout(function () {
+      state.query = value;
+      invalidateHero();
+      renderAll();
+    }, 120);
+  });
+
+  $("sortSelect").addEventListener("change", function (ev) {
+    state.sort = ev.target.value;
+    invalidateHero();
+    renderAll();
+  });
+
+  $("filtersToggle").addEventListener("click", function () {
+    var panel = $("filtersPanel");
+    panel.hidden = !panel.hidden;
+    panel.classList.toggle("open", !panel.hidden);
+    $("filtersToggle").setAttribute("aria-expanded", String(!panel.hidden));
+    $("filtersToggle").classList.toggle("open", !panel.hidden);
+  });
+
+  var distanceSelect = $("distanceSelect");
+  if (distanceSelect) distanceSelect.addEventListener("change", function (ev) {
+    state.distanceRing = ev.target.value;
+    invalidateHero();
+    renderAll();
+  });
+
+  $("compactToggle").addEventListener("click", function () {
+    state.viewMode = state.viewMode === "compact" ? "tiles" : "compact";
+    renderAll();
+  });
+
+  function resetAllFilters() {
+    WB.Filters.reset(state);
+    $("searchInput").value = "";
+    $("sortSelect").value = "near";
+    if ($("distanceSelect")) $("distanceSelect").value = "all";
+    mobileView = "atlas";
+    $("appShell").classList.remove("mobile-map");
+    $("appShell").classList.add("mobile-atlas");
+    renderAll();
+  }
+  $("resetFiltersBtn").addEventListener("click", resetAllFilters);
+  if ($("resetLink")) $("resetLink").addEventListener("click", resetAllFilters);
+  $("retryLoadBtn").addEventListener("click", function () { location.reload(); });
+
+  $("counterWant").addEventListener("click", function () {
+    state.myFilter = state.myFilter === "want" ? "none" : "want";
+    invalidateHero(); renderAll();
+  });
+  $("counterBeen").addEventListener("click", function () {
+    state.myFilter = state.myFilter === "visited" ? "none" : "visited";
+    invalidateHero(); renderAll();
+  });
+
+  $("myPlacesBtn").addEventListener("click", function () {
+    var pop = $("myPlacesPop");
+    pop.hidden = !pop.hidden;
+    $("myPlacesBtn").setAttribute("aria-expanded", String(!pop.hidden));
+    renderChrome();
+  });
+  $("myPlacesClose").addEventListener("click", function () { $("myPlacesPop").hidden = true; });
+
+  WB.Backup.bind(function (event, payload) {
+    if (event === "exported") {
+      renderChrome();
+      showToast("JSON-бэкап скачан. Дата последнего экспорта обновлена.");
+    } else if (event === "import-preview") {
+      $("importPreviewText").textContent = payload;
+      $("importPreview").hidden = false;
+    } else if (event === "import-error") {
+      $("importPreview").hidden = true;
+      showToast(payload);
+    } else if (event === "import-merged" || event === "import-replaced") {
+      $("importPreview").hidden = true;
+      renderAll();
+      showToast(event === "import-replaced" ? "Отметки заменены импортом." : "Отметки объединены с файлом.");
+    }
+  });
+
+  $("exportBtn").addEventListener("click", function () { WB.Backup.downloadExport(); });
+  $("exportBtnReminder").addEventListener("click", function () { WB.Backup.downloadExport(); });
+  $("snoozeReminderBtn").addEventListener("click", function () {
+    store.snoozeReminder();
+    renderChrome();
+  });
+  $("importFile").addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    WB.Backup.handleFile(file);
+    ev.target.value = "";
+  });
+  $("importMergeBtn").addEventListener("click", function () { WB.Backup.applyPending("merge"); });
+  $("importReplaceBtn").addEventListener("click", function () { WB.Backup.applyPending("replace"); });
+  $("importCancelBtn").addEventListener("click", function () {
+    WB.Backup.cancelPending();
+    $("importPreview").hidden = true;
+  });
+  $("restoreSnapshotBtn").addEventListener("click", function () {
+    if (store.restoreSnapshot()) {
+      renderAll();
+      showToast("Состояние откачено к снимку перед импортом.");
+    }
+  });
+  $("showHiddenBtn").addEventListener("click", function () {
+    state.myFilter = state.myFilter === "hidden" ? "none" : "hidden";
+    invalidateHero();
+    renderAll();
+  });
+  if ($("hiddenToggle")) $("hiddenToggle").addEventListener("click", function () {
+    state.myFilter = state.myFilter === "hidden" ? "none" : "hidden";
+    invalidateHero();
+    renderAll();
+  });
+
+  async function init() {
+    WB.Render.buildLegend();
+    $("filtersPanel").hidden = true;
+    $("filtersToggle").setAttribute("aria-expanded", "false");
+    WB.MapView.bindSelect(function (id) { openDetail(id); });
+    WB.MapView.bindHover(function (id, on) {
+      document.querySelectorAll('[data-tile-id="' + id + '"]').forEach(function (t) {
+        t.classList.toggle("is-hover", on);
+      });
+      if (!on) WB.MapView.setSelected(state.selectedId);
+    });
+    WB.MapView.init();
+    $("appShell").classList.add("mobile-atlas");
+    renderChrome();
+    try {
+      places = await WB.loadPlaces();
+      $("errorBox").hidden = true;
+      renderAll();
+    } catch (e) {
+      $("errorBox").hidden = false;
+      $("tiles").innerHTML = "";
+      if ($("shownCount")) $("shownCount").textContent = "0";
+      if ($("totalCount")) $("totalCount").textContent = "0";
+      if ($("activeHint")) $("activeHint").textContent = "ошибка загрузки";
+      $("emptyState").hidden = true;
+    }
+  }
+
+  return { init: init, renderAll: renderAll, getState: function () { return state; } };
+})();
+
+WB.App.init();

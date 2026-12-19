@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "places": [
+    {
+      "id": "vorobyevsky-zakaznik",
+      "title": "Воробьёвский заказник",
+      "subtitle": "Вольер с ланями · Веробьёво",
+      "region": "minsk-oblast",
+      "district": "Слуцкий район",
+      "categories": ["zakaznik", "volier", "park"],
+      "features": ["ecotrail"],
+      "coords": [53.249828, 27.589041],
+      "distanceMinskKm": 81,
+      "driveMinskMin": 90,
+      "sunday": "self_only",
+      "bestSeasons": ["spring", "summer", "autumn"],
+      "blocks": {
+        "what": [
+          "Вольер ~6 га: европейские лани, полувольные, подходят к ограждению",
+          "Дендропарк 5,2 га и аллея Радзивиллов конца XIX века"
+        ],
+        "how": [
+          "~81 км от Минска, ~1,5 ч; от Слуцка 25 км",
+          "Последний участок — грунтовка"
+        ],
+        "price": [
+          "Платный вход не указан",
+          "Лесничество: пн–пт 8:00–17:00; вс — выходной, экскурсий нет"
+        ],
+        "when": [
+          "Лучше май–сентябрь; зимой дендропарк голый",
+          "В воскресенье идти можно, но без сотрудников; звери у ограждения не гарантированы"
+        ],
+        "important": [
+          "Кормить ланей запрещено (табличка у вольера)"
+        ]
+      },
+      "verifiedAt": "2026-12-19",
+      "sources": [
+        {
+          "title": "Минприроды: заказник «Воробьевский»",
+          "url": "https://www.minpriroda.gov.by/ru/svg_map-ru/getElement/1228"
+        },
+        {
+          "title": "Электронный Солигорск: вольер с ланями под Слуцком",
+          "url": "https://esoligorsk.by/novosti/novosti-regiona/283-v-slutske/70081-bembi-pod-slutskom-gde-uvidet-evropejskikh-lanej-i-progulyatsya-po-200-letnej-allee-radzivillov"
+        },
+        {
+          "title": "Слуцкий лесхоз: лесоохотничье хозяйство",
+          "url": "https://sluckleshoz.by/lesoohotniche-hozyajstvo/"
+        }
+      ],
+      "photo": null,
+      "demo": false
+    },
+    {
+      "id": "demo-naroch",
+      "title": "Озеро Нарочь",
+      "subtitle": "Демо-пример для проверки макета",
+      "region": "minsk-oblast",
+      "district": "Мядельский район",
+      "categories": ["lake", "zakaznik"],
+      "features": ["ecotrail", "viewpoint"],
+      "coords": [54.868, 26.78],
+      "distanceMinskKm": 157,
+      "driveMinskMin": 150,
+      "sunday": "open",
+      "bestSeasons": ["spring", "summer", "autumn"],
+      "blocks": {
+        "what": ["Демо-текст для проверки вёрстки и фильтров."],
+        "how": ["Демо-текст: маршрут и дорога будут описаны после отбора места."],
+        "price": ["Демо-текст."],
+        "when": ["Демо-текст."],
+        "important": ["Не настоящая карточка каталога."]
+      },
+      "verifiedAt": "2026-12-19",
+      "sources": [],
+      "photo": null,
+      "demo": true
+    },
+    {
+      "id": "demo-mir",
+      "title": "Мирский замок",
+      "subtitle": "Демо-пример для проверки макета",
+      "region": "grodno-oblast",
+      "district": "Кореличский район",
+      "categories": ["estate", "museum"],
+      "features": ["viewpoint"],
+      "coords": [53.449, 26.473],
+      "distanceMinskKm": 98,
+      "driveMinskMin": 105,
+      "sunday": "open",
+      "bestSeasons": ["spring", "summer", "autumn", "winter"],
+      "blocks": {
+        "what": ["Демо-текст для проверки вёрстки и фильтров."],
+        "how": ["Демо-текст: маршрут будет описан после отбора места."],
+        "price": ["Демо-текст."],
+        "when": ["Демо-текст."],
+        "important": ["Не настоящая карточка каталога."]
+      },
+      "verifiedAt": "2026-12-19",
+      "sources": [],
+      "photo": null,
+      "demo": true
+    },
+    {
+      "id": "demo-zhirovichi",
+      "title": "Жировичи",
+      "subtitle": "Демо-пример для проверки макета",
+      "region": "grodno-oblast",
+      "district": "Слонимский район",
+      "categories": ["temple"],
+      "features": [],
+      "coords": [53.015, 25.345],
+      "distanceMinskKm": 210,
+      "driveMinskMin": 165,
+      "sunday": "open",
+      "bestSeasons": ["spring", "summer", "autumn", "winter"],
+      "blocks": {
+        "what": ["Демо-текст для проверки вёрстки и фильтров."],
+        "how": ["Демо-текст: маршрут будет описан после отбора места."],
+        "price": ["Демо-текст."],
+        "when": ["Демо-текст."],
+        "important": ["Не настоящая карточка каталога."]
+      },
+      "verifiedAt": "2026-12-19",
+      "sources": [],
+      "photo": null,
+      "demo": true
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дикая Беларусь — Wild Belarus</title>
+<meta name="description" content="Места для поездок на выходные по Беларуси: заказники, озёра, замки и храмы. Где был, куда хочу.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="viewport" id="appShell">
+
+  <div class="map-canvas" aria-label="Карта Беларуси">
+    <div class="aurora-orb a1"></div>
+    <div class="aurora-orb a2"></div>
+    <div id="map"></div>
+  </div>
+
+  <header class="top-dock">
+    <div class="glass-pill brand-pill">
+      <div class="brand-orb"><div class="brand-orb-in">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-3.5l4 6H5.5l4-6H6l6-8z"/><path d="M12 17v4"/></svg>
+      </div></div>
+      <span class="brand-name">ДИКАЯ БЕЛАРУСЬ</span>
+      <span class="brand-badge">Атлас</span>
+    </div>
+
+    <div class="glass-pill mode-switch" role="tablist" aria-label="Режим экрана">
+      <button type="button" class="mode-btn active" data-view="tiles" role="tab" aria-selected="true">Плитки + карта</button>
+      <button type="button" class="mode-btn" data-view="map" role="tab" aria-selected="false">Только карта</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="glass-pill stat-pill" id="counterWant" title="Показать только «хочу»">
+        <span class="stat-dot" style="background:var(--want)"></span><span class="lbl">Хочу</span><span class="stat-num" id="countWant">0</span>
+      </button>
+      <button type="button" class="glass-pill stat-pill" id="counterBeen" title="Показать только «был»">
+        <span class="stat-dot" style="background:var(--been)"></span><span class="lbl">Был</span><span class="stat-num" id="countBeen">0</span>
+      </button>
+      <button type="button" class="glass-pill profile-btn" id="myPlacesBtn" aria-haspopup="true" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="p-lbl">Бэкап</span>
+        <span class="backup-pulse" id="backupDot" hidden></span>
+      </button>
+
+      <div class="popover" id="myPlacesPop" hidden aria-label="Мои места и резервная копия">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h4 style="margin:0">Мои места</h4>
+          <button type="button" class="icon-btn" id="myPlacesClose" aria-label="Закрыть">×</button>
+        </div>
+        <p id="myCounts">Хочу: 0 · Был: 0 · Скрыто: 0</p>
+        <p id="lastExportText">Резервная копия ещё не делалась.</p>
+        <div class="pop-alert" id="backupReminder" hidden>Есть несохранённые изменения (≥14 дней после экспорта).
+          <div class="row-actions" style="margin-top:8px">
+            <button type="button" class="btn btn-aurora" id="exportBtnReminder">Скачать бэкап</button>
+            <button type="button" class="btn" id="snoozeReminderBtn">Напомнить позже</button>
+          </div>
+        </div>
+        <div class="pop-alert warn storage-warning" id="storageWarning" hidden>Локальное хранилище недоступно: отметки могут не сохраниться после перезагрузки. Сделайте экспорт JSON.</div>
+        <div class="pop-grid myplaces-actions">
+          <button type="button" class="btn btn-aurora" id="exportBtn">Экспорт</button>
+          <label class="btn file-btn" for="importFile">Импорт…</label>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+          <button type="button" class="btn" id="showHiddenBtn">Только скрытые</button>
+          <button type="button" class="btn" id="restoreSnapshotBtn" hidden>Откатить импорт</button>
+        </div>
+        <div class="import-preview" id="importPreview" hidden>
+          <p id="importPreviewText" style="margin:0"></p>
+          <div class="row-actions">
+            <button type="button" class="btn btn-aurora" id="importMergeBtn">Объединить</button>
+            <button type="button" class="btn" id="importReplaceBtn">Заменить текущие</button>
+            <button type="button" class="btn" id="importCancelBtn">Отмена</button>
+          </div>
+        </div>
+        <p style="margin-top:10px">Отметки хранятся только в этом браузере. Бэкап — обычный JSON-файл на вашем компьютере.</p>
+      </div>
+    </div>
+  </header>
+
+  <aside class="deck" id="panel">
+    <div class="deck-head">
+      <div class="search-row">
+        <div class="cmd-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="Найти место, район или тег…" aria-label="Поиск мест">
+        </div>
+        <button type="button" class="btn-filters-drawer" id="filtersToggle" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Фильтры <span class="f-badge" id="fBadge" style="display:none">0</span>
+        </button>
+      </div>
+
+      <div class="scenarios" id="scenarioBar" role="group" aria-label="Сценарии поездки">
+        <button type="button" class="scen-pill active" data-scenario="all">Всё</button>
+        <button type="button" class="scen-pill" data-scenario="sunday" aria-pressed="false">☀ На воскресенье</button>
+        <button type="button" class="scen-pill" data-scenario="near" aria-pressed="false">◎ До 100 км</button>
+        <button type="button" class="scen-pill" data-scenario="want" aria-pressed="false">★ Хочу</button>
+        <button type="button" class="scen-pill" data-scenario="been" aria-pressed="false">✓ Был</button>
+      </div>
+
+      <div class="adv-filters" id="filtersPanel">
+        <div class="adv-grid">
+          <select class="sel" id="sortSelect" aria-label="Сортировка">
+            <option value="near">Ближе к Минску</option>
+            <option value="recent">Свежие проверки</option>
+            <option value="name">По названию</option>
+          </select>
+          <select class="sel" id="distanceSelect" aria-label="Расстояние от Минска">
+            <option value="all">Любое расст.</option>
+            <option value="le100">До 100 км</option>
+            <option value="100-200">100–200 км</option>
+            <option value="gt200">Дальше 200 км</option>
+          </select>
+          <button type="button" class="btn-filters-drawer" id="compactToggle" aria-pressed="false" style="height:36px">Компакт</button>
+        </div>
+        <div class="tag-cloud" id="regionChips" aria-label="Регионы"></div>
+        <div class="tag-cloud" id="categoryChips" aria-label="Категории"></div>
+        <div class="tag-cloud" id="featureChips" aria-label="Признаки"></div>
+      </div>
+
+      <div class="deck-meta">
+        <div>Показано <b id="shownCount">0</b> из <b id="totalCount">0</b> · <span id="activeHint">режим «Атлас»</span></div>
+        <span style="display:flex;gap:12px;align-items:center">
+          <button type="button" class="btn-link" id="hiddenToggle" style="display:none" aria-pressed="false">Скрыто: 0</button>
+          <button type="button" class="btn-link" id="resetLink" style="display:none">Сбросить</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="bento-scroll">
+      <div class="error-box" id="errorBox" hidden>
+        <h3>Не удалось загрузить места</h3>
+        <p>Проверьте, что сайт открыт через локальный сервер (см. README), а файл `data/places.json` на месте.</p>
+        <button type="button" class="btn btn-aurora" id="retryLoadBtn">Попробовать ещё раз</button>
+      </div>
+      <div class="bento-grid" id="tiles"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>Ничего не найдено</h3>
+        <p>Ослабьте фильтры или сбросьте их полностью.</p>
+        <button type="button" class="btn btn-aurora" id="resetFiltersBtn">Сбросить фильтры</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="map-hud-right">
+    <div class="map-legend-pill" id="mapLegend"></div>
+  </div>
+  <div class="map-hover-card" id="mapHoverCard" hidden></div>
+
+  <nav class="mobile-dock" aria-label="Навигация">
+    <button type="button" class="md-btn active" data-mobile="atlas">Атлас</button>
+    <button type="button" class="md-btn" data-mobile="map">Карта</button>
+    <button type="button" class="md-btn" data-mobile="filters">Фильтры</button>
+  </nav>
+
+  <div class="modal-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-label="Карточка места" hidden>
+    <div class="bento-modal" id="detailCard"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden>
+    <span id="toastText"></span>
+    <button type="button" class="btn btn-aurora" id="toastAction" hidden>Вернуть</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/personal-store.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/map.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
