@@ -11,8 +11,11 @@ WB.MapView = (function () {
   var roadLabelGroup = null;
   var zoomReadoutEl = null;
   var lastFitPlaces = [];
+  var currentPlaces = [];
   var CITY_MIN_ZOOM = { 0: 5.75, 1: 7.25, 2: 8.25 };
   var ROAD_LABEL_MIN_ZOOM = 6.25;
+  var PLACE_LABEL_MIN_ZOOM = 7.25;
+  var PLACE_LABELS_FREE_MAX = 4;
 
   function regionStyle() {
     return { pane: "wbBase", interactive: false, color: "#9fbfd4", weight: 1, opacity: 0.2, dashArray: "2 6", fillColor: "#142b38", fillOpacity: 0.5 };
@@ -42,7 +45,29 @@ WB.MapView = (function () {
       if (showLabels && !map.hasLayer(roadLabelGroup)) roadLabelGroup.addTo(map);
       if (!showLabels && map.hasLayer(roadLabelGroup)) map.removeLayer(roadLabelGroup);
     }
+    syncPlaceLabels();
     updateZoomReadout();
+  }
+
+  function bindPinTooltip(marker, place, permanent) {
+    marker.unbindTooltip();
+    marker.bindTooltip(WB.esc(place.title), { direction: "bottom", offset: [0, 12], permanent: permanent, className: "wb-pin-label" });
+  }
+
+  // Подписи всех точек постоянные только при небольшом числе мест или на близком плане;
+  // на обзорном масштабе 10+ подписей перекрывают друг друга — остаётся наведение.
+  function syncPlaceLabels() {
+    if (!map || !currentPlaces.length) return;
+    var permanent = currentPlaces.length <= PLACE_LABELS_FREE_MAX || map.getZoom() >= PLACE_LABEL_MIN_ZOOM;
+    currentPlaces.forEach(function (place) {
+      var marker = markersById[place.id];
+      if (!marker) return;
+      var hasPersistent = marker._wbPersistent;
+      if (hasPersistent === undefined || hasPersistent !== permanent) {
+        marker._wbPersistent = permanent;
+        bindPinTooltip(marker, place, permanent);
+      }
+    });
   }
 
   function calcMinZoom() {
@@ -247,17 +272,19 @@ WB.MapView = (function () {
     if (!map) return;
     markersLayer.clearLayers();
     markersById = {};
-    places.forEach(function (place) {
-      if (!place.coords || place.coords.length !== 2) return;
+    currentPlaces = places.filter(function (p) { return p.coords && p.coords.length === 2; });
+    currentPlaces.forEach(function (place) {
       var mark = store.get(place.id);
       var marker = L.marker(place.coords, { icon: pinIcon(place, mark), title: place.title });
-      marker.bindTooltip(WB.esc(place.title), { direction: "bottom", offset: [0, 12], permanent: places.length <= 12, className: "wb-pin-label" });
+      marker._wbPersistent = undefined;
+      marker.bindTooltip(WB.esc(place.title), { direction: "bottom", offset: [0, 12], permanent: false, className: "wb-pin-label" });
       marker.on("click", function () { onSelect(place.id); });
       marker.on("mouseover", function () { onHover(place.id, true); });
       marker.on("mouseout", function () { onHover(place.id, false); });
       marker.addTo(markersLayer);
       markersById[place.id] = marker;
     });
+    syncPlaceLabels();
     if (selectedId && markersById[selectedId]) {
       var el = markersById[selectedId].getElement();
       if (el) el.classList.add("is-selected");
