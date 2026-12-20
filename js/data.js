@@ -16,7 +16,6 @@ WB.FEATURES = {
 };
 
 WB.REGIONS = {
-  minsk: "Минск",
   "minsk-oblast": "Минская область",
   "brest-oblast": "Брестская область",
   "vitebsk-oblast": "Витебская область",

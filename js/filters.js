@@ -7,7 +7,8 @@ WB.Filters = (function () {
       features: [],
       sundayOnly: false,
       distanceRing: "all",
-      myFilter: "none", // none | want | visited | hidden
+      statusFilter: "unvisited", // unvisited | want | visited | all
+      showHidden: false,
       sort: "near",
       viewMode: "tiles", // tiles | compact | map
       selectedId: null,
@@ -52,11 +53,7 @@ WB.Filters = (function () {
       var mark = store.get(p.id);
       var isHidden = !!mark.hidden;
 
-      if (state.myFilter === "hidden") {
-        if (!isHidden) return false;
-      } else if (isHidden) {
-        return false;
-      }
+      if (isHidden && !state.showHidden) return false;
 
       if (q && haystack(p).indexOf(q) === -1) return false;
       if (state.regions.length && state.regions.indexOf(p.region) === -1) return false;
@@ -65,8 +62,9 @@ WB.Filters = (function () {
       if (state.features.length && !state.features.every(function (f) { return (p.features || []).indexOf(f) >= 0; })) return false;
       if (state.sundayOnly && !(p.sunday === "open" || p.sunday === "self_only")) return false;
 
-      if (state.myFilter === "want" && mark.status !== "want") return false;
-      if (state.myFilter === "visited" && mark.status !== "visited") return false;
+      if (state.statusFilter === "want" && mark.status !== "want") return false;
+      if (state.statusFilter === "visited" && mark.status !== "visited") return false;
+      if (state.statusFilter === "unvisited" && mark.status === "visited") return false;
       return true;
     });
 
@@ -88,7 +86,7 @@ WB.Filters = (function () {
 
   function heroStateKey(state) {
     return [state.query, state.regions.join(","), state.categories.join(","), state.features.join(","),
-      state.sundayOnly ? "sun" : "", state.distanceRing, state.myFilter, state.sort].join("|");
+      state.sundayOnly ? "sun" : "", state.distanceRing, state.statusFilter, state.showHidden ? "hidden" : "", state.sort].join("|");
   }
 
   function chooseHero(visible, state, store) {

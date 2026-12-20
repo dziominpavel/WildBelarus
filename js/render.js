@@ -1,4 +1,6 @@
 WB.Render = (function () {
+  var EYE_OFF_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7-1.2 2-3.2 4.6-6.2 6a9 9 0 0 1-3.8.8M6.6 6.9C4.2 8.5 2.7 10.6 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
   function sunClass(place) {
     if (place.sunday === "open") return "sun-open";
     if (place.sunday === "self_only") return "sun-self";
@@ -18,10 +20,9 @@ WB.Render = (function () {
     var subtitle = place.subtitle || "";
     if (place.district && subtitle.indexOf(place.district) === -1) subtitle += (subtitle ? " · " : "") + place.district;
     var dist = place.distanceMinskKm != null ? '<span class="glass-dist">' + place.distanceMinskKm + " км</span>" : "";
-    var eyeOff = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7-1.2 2-3.2 4.6-6.2 6a9 9 0 0 1-3.8.8M6.6 6.9C4.2 8.5 2.7 10.6 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
     var hideBtn = mark.hidden
       ? '<button type="button" class="q-btn" data-action="unhide" data-id="' + place.id + '" aria-label="Вернуть место в каталог" title="Вернуть в каталог">↩</button>'
-      : '<button type="button" class="q-btn" data-action="hide" data-id="' + place.id + '" aria-label="Не показывать это место" title="Не показывать">' + eyeOff + "</button>";
+      : '<button type="button" class="q-btn" data-action="hide" data-id="' + place.id + '" aria-label="Не показывать это место" title="Не показывать">' + EYE_OFF_SVG + "</button>";
 
     return '<article class="tile' + (isHero ? " hero" : "") + '" style="--cat:' + cat.color + '" data-tile-id="' + place.id + '" data-action="open" data-id="' + place.id + '">' +
       '<div class="tile-art">' + WB.artSVG(catKey) +
@@ -30,10 +31,10 @@ WB.Render = (function () {
       '<div class="tile-body">' +
       '<div class="tile-sub">' + WB.esc(subtitle) + "</div>" +
       '<p class="tile-desc">' + WB.esc(desc) + "</p>" +
-      '<div class="tile-foot"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' + sundayBadge(place) + (place.demo ? '<span class="demo-pill">Пример</span>' : "") + "</div>" +
+      '<div class="tile-foot"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' + sundayBadge(place) + (place.demo ? '<span class="demo-pill">Пример</span>' : "") + (mark.hidden ? '<span class="hidden-pill">Скрыто</span>' : "") + "</div>" +
       '<div class="quick-st">' +
       '<button type="button" class="q-btn' + (mark.status === "want" ? " want-on" : "") + '" data-action="want" data-id="' + place.id + '" aria-pressed="' + (mark.status === "want") + '" aria-label="Хочу поехать" title="Хочу поехать">★</button>' +
-      '<button type="button" class="q-btn' + (mark.status === "been" ? " been-on" : "") + '" data-action="been" data-id="' + place.id + '" aria-pressed="' + (mark.status === "visited") + '" aria-label="Уже был" title="Уже был">✓</button>' +
+      '<button type="button" class="q-btn' + (mark.status === "visited" ? " been-on" : "") + '" data-action="been" data-id="' + place.id + '" aria-pressed="' + (mark.status === "visited") + '" aria-label="Уже был" title="Уже был">✓</button>' +
       hideBtn +
       "</div></div></div></article>";
   }
@@ -101,6 +102,10 @@ WB.Render = (function () {
 
     var sunLabel = place.sunday === "open" ? "Можно" : place.sunday === "self_only" ? "Без персонала" : place.sunday === "closed" ? "Закрыто" : "Не уточнено";
 
+    var hideControl = mark.hidden
+      ? '<button type="button" class="link-quiet is-return" data-action="unhide" data-id="' + place.id + '">↩ Вернуть в каталог</button>'
+      : '<button type="button" class="link-quiet" data-action="hide" data-id="' + place.id + '" aria-label="Не показывать это место" title="Убрать место из каталога, не удаляя отметки">' + EYE_OFF_SVG + "<span>Не показывать</span></button>";
+
     return '<div class="m-hero" style="--cat:' + cat.color + '">' + WB.artSVG(catKey) +
       '<div class="m-hero-top"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
       '<span class="glass-tag"><span class="tdot" style="background:' + cat.color + '"></span>' + WB.esc(cat.short) + "</span>" +
@@ -114,7 +119,7 @@ WB.Render = (function () {
       '<div class="kpi"><div class="kpi-k">Финиш</div><div class="kpi-v" style="font-size:12px">' + WB.esc(lastMile) + '</div></div>' +
       '<div class="kpi"><div class="kpi-k">Воскресенье</div><div class="kpi-v" style="font-size:12px">' + WB.esc(sunLabel) + "</div></div>" +
       "</div>" +
-      '<div class="m-cell"><h5>Мой статус · хранится в localStorage</h5><div class="status-seg">' +
+      '<div class="m-cell m-personal"><div class="m-cell-head"><h5>Мой статус · хранится в localStorage</h5>' + hideControl + '</div><div class="status-seg">' +
       '<button type="button" class="st-btn' + (mark.status === "none" ? " on-none" : "") + '" data-action="set-status" data-status="none" data-id="' + place.id + '">Нет отметки</button>' +
       '<button type="button" class="st-btn' + (mark.status === "want" ? " on-want" : "") + '" data-action="set-status" data-status="want" data-id="' + place.id + '">★ Хочу поехать</button>' +
       '<button type="button" class="st-btn' + (mark.status === "visited" ? " on-been" : "") + '" data-action="set-status" data-status="visited" data-id="' + place.id + '">✓ Уже был</button>' +
@@ -124,9 +129,6 @@ WB.Render = (function () {
       '<div class="m-cell"><h5>Как добраться</h5><p style="margin-bottom:12px">' + WB.esc((b.how || []).join(" ")) + '</p><div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<a class="btn btn-aurora route-link" href="' + WB.esc(routeURL(place)) + '" target="_blank" rel="noopener">Маршрут в Яндекс.Картах ↗</a>' +
       '<button type="button" class="btn" data-action="copy" data-id="' + place.id + '">Скопировать точку</button>' +
-      (mark.hidden
-        ? '<button type="button" class="btn-quiet" data-action="unhide" data-id="' + place.id + '">↩ Вернуть в каталог</button>'
-        : '<button type="button" class="btn-quiet" data-action="hide" data-id="' + place.id + '">Не показывать</button>') +
       "</div></div></div>" +
       '<div class="m-two">' +
       cellHTML("Цена и режим", b.price) +

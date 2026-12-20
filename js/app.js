@@ -22,21 +22,21 @@ WB.App = (function () {
     document.querySelectorAll("[data-scenario]").forEach(function (btn) {
       var k = btn.getAttribute("data-scenario");
       var active = false;
-      if (k === "all") active = !state.sundayOnly && state.distanceRing === "all" && state.myFilter === "none";
+      if (k === "unvisited" || k === "want" || k === "visited" || k === "all") active = state.statusFilter === k;
       if (k === "sunday") active = state.sundayOnly;
       if (k === "near") active = state.distanceRing === "le100";
-      if (k === "want") active = state.myFilter === "want";
-      if (k === "been") active = state.myFilter === "visited";
       btn.classList.toggle("is-active", active);
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-    $("counterWant").classList.toggle("is-active", state.myFilter === "want");
-    $("counterWant").classList.toggle("active", state.myFilter === "want");
-    $("counterBeen").classList.toggle("is-active", state.myFilter === "visited");
-    $("counterBeen").classList.toggle("active", state.myFilter === "visited");
-    $("showHiddenBtn").textContent = state.myFilter === "hidden" ? "Скрытые показаны" : "Только скрытые";
-    $("showHiddenBtn").classList.toggle("is-want", state.myFilter === "hidden");
+    $("counterWant").classList.toggle("is-active", state.statusFilter === "want");
+    $("counterWant").classList.toggle("active", state.statusFilter === "want");
+    $("counterBeen").classList.toggle("is-active", state.statusFilter === "visited");
+    $("counterBeen").classList.toggle("active", state.statusFilter === "visited");
+    var showHiddenBtn = $("showHiddenBtn");
+    showHiddenBtn.textContent = state.showHidden ? "Скрытые показаны" : "Показать скрытые";
+    showHiddenBtn.classList.toggle("is-on", state.showHidden);
+    showHiddenBtn.setAttribute("aria-pressed", String(state.showHidden));
   }
 
   function renderChrome() {
@@ -46,9 +46,10 @@ WB.App = (function () {
     $("myCounts").textContent = "Хочу: " + counts.want + " · Был: " + counts.visited + " · Скрыто: " + counts.hidden;
     var hiddenToggle = $("hiddenToggle");
     if (hiddenToggle) {
-      hiddenToggle.textContent = "Скрыто: " + counts.hidden;
+      hiddenToggle.textContent = state.showHidden ? "Скрытые показаны" : "Скрыто: " + counts.hidden;
       hiddenToggle.style.display = counts.hidden ? "" : "none";
-      hiddenToggle.setAttribute("aria-pressed", String(state.myFilter === "hidden"));
+      hiddenToggle.setAttribute("aria-pressed", String(state.showHidden));
+      hiddenToggle.classList.toggle("is-on", state.showHidden);
     }
     var st = store.getState();
     $("lastExportText").textContent = st.lastExportAt
@@ -62,6 +63,7 @@ WB.App = (function () {
   }
 
   function renderAll() {
+    if (!store.counts().hidden && state.showHidden) state.showHidden = false;
     visible = WB.Filters.apply(places, state, store);
     hero = WB.Filters.chooseHero(visible, state, store);
 
@@ -74,12 +76,17 @@ WB.App = (function () {
     $("emptyState").hidden = visible.length > 0;
     WB.Render.renderTiles(tiles, visible, hero, state, store);
 
-    var totalVisible = places.filter(function (p) { return !store.get(p.id).hidden; }).length;
+    var totalVisible = places.filter(function (p) { return state.showHidden || !store.get(p.id).hidden; }).length;
     if ($("shownCount")) $("shownCount").textContent = visible.length;
     if ($("totalCount")) $("totalCount").textContent = totalVisible;
-    if ($("activeHint")) $("activeHint").textContent = state.myFilter === "hidden" ? "режим «Скрытые»" : "режим «Атлас»";
+    if ($("activeHint")) {
+      var statusHint = state.statusFilter === "want" ? "хочу" : state.statusFilter === "visited" ? "был" : state.statusFilter === "all" ? "все места" : "не был";
+      $("activeHint").textContent = "статус: " + statusHint + (state.showHidden ? " · скрытые показаны" : "");
+    }
+    if ($("showAllPlacesBtn")) $("showAllPlacesBtn").hidden = state.statusFilter === "all";
     var activeFilterCount = state.regions.length + state.categories.length + state.features.length +
-      (state.distanceRing !== "all" ? 1 : 0) + (state.sundayOnly ? 1 : 0) + (state.myFilter !== "none" ? 1 : 0) + (state.query ? 1 : 0);
+      (state.distanceRing !== "all" ? 1 : 0) + (state.sundayOnly ? 1 : 0) +
+      (state.statusFilter !== "unvisited" ? 1 : 0) + (state.showHidden ? 1 : 0) + (state.query ? 1 : 0);
     var fBadge = $("fBadge");
     if (fBadge) { fBadge.textContent = activeFilterCount; fBadge.style.display = activeFilterCount ? "" : "none"; }
     var resetLink = $("resetLink");
@@ -112,15 +119,26 @@ WB.App = (function () {
     }
   }
 
-  function showToast(text, undoFn) {
+  function showToast(text, undoFn, actionLabel) {
     var toast = $("toast");
     $("toastText").textContent = text;
     var btn = $("toastAction");
     toastUndo = undoFn || null;
     btn.hidden = !undoFn;
+    btn.textContent = actionLabel || "Вернуть";
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.hidden = true; toastUndo = null; }, 6000);
+  }
+
+  function notifyVisitedLeft(id) {
+    if (state.statusFilter !== "unvisited") return;
+    if (visible.some(function (p) { return p.id === id; })) return;
+    showToast("Отмечено как «был» — в выборке «Не был» место не показывается.", function () {
+      state.statusFilter = "visited";
+      invalidateHero();
+      renderAll();
+    }, "Показать «Был»");
   }
 
   $("toastAction").addEventListener("click", function () {
@@ -165,7 +183,9 @@ WB.App = (function () {
     store.setHidden(id, true);
     if (fromDetail) closeDetail();
     renderAll();
-    showToast("Место скрыто и больше не показывается.", function () {
+    showToast(state.showHidden
+      ? "Место помечено скрытым — скрытые сейчас показаны."
+      : "Место скрыто и больше не показывается.", function () {
       store.setStatus(id, prev.status);
       if (prev.status === "visited") store.setVisitedFields(id, prev.visitedDate, prev.note);
       store.setHidden(id, false);
@@ -201,7 +221,9 @@ WB.App = (function () {
       if (action === "close") { closeDetail(); return; }
       if (action === "set-status") {
         store.setStatus(id, actionEl.getAttribute("data-status") || "none");
-        renderAll(); refreshDetailIfOpen(id); return;
+        renderAll(); refreshDetailIfOpen(id);
+        if (actionEl.getAttribute("data-status") === "visited") notifyVisitedLeft(id);
+        return;
       }
       if (action === "want") {
         var cur = store.get(id).status;
@@ -210,8 +232,11 @@ WB.App = (function () {
       }
       if (action === "been") {
         var cur2 = store.get(id).status;
-        store.setStatus(id, cur2 === "visited" ? "none" : "visited");
-        renderAll(); refreshDetailIfOpen(id); return;
+        var nextBeen = cur2 === "visited" ? "none" : "visited";
+        store.setStatus(id, nextBeen);
+        renderAll(); refreshDetailIfOpen(id);
+        if (nextBeen === "visited") notifyVisitedLeft(id);
+        return;
       }
       if (action === "hide") { doHide(id, state.selectedId === id && !$("detailBackdrop").hidden); return; }
       if (action === "unhide") {
@@ -253,11 +278,9 @@ WB.App = (function () {
     var scenario = ev.target.closest("[data-scenario]");
     if (scenario) {
       var s = scenario.getAttribute("data-scenario");
-      if (s === "all") { state.sundayOnly = false; state.distanceRing = "all"; state.myFilter = "none"; }
+      if (s === "unvisited" || s === "want" || s === "visited" || s === "all") state.statusFilter = s;
       if (s === "sunday") state.sundayOnly = !state.sundayOnly;
       if (s === "near") state.distanceRing = state.distanceRing === "le100" ? "all" : "le100";
-      if (s === "want") state.myFilter = state.myFilter === "want" ? "none" : "want";
-      if (s === "been") state.myFilter = state.myFilter === "visited" ? "none" : "visited";
       invalidateHero();
       renderAll();
       return;
@@ -291,15 +314,14 @@ WB.App = (function () {
     }
 
     if (!ev.target.closest("#myPlacesPop") && !ev.target.closest("#myPlacesBtn")) {
-      $("myPlacesPop").hidden = true;
-      $("myPlacesBtn").setAttribute("aria-expanded", "false");
+      setMyPlacesOpen(false);
     }
   });
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
       if (!$("detailBackdrop").hidden) closeDetail();
-      $("myPlacesPop").hidden = true;
+      setMyPlacesOpen(false);
     }
   });
 
@@ -353,8 +375,9 @@ WB.App = (function () {
     renderAll();
   });
 
-  function resetAllFilters() {
+  function resetWithStatus(statusFilter) {
     WB.Filters.reset(state);
+    if (statusFilter) state.statusFilter = statusFilter;
     $("searchInput").value = "";
     $("sortSelect").value = "near";
     if ($("distanceSelect")) $("distanceSelect").value = "all";
@@ -363,26 +386,33 @@ WB.App = (function () {
     $("appShell").classList.add("mobile-atlas");
     renderAll();
   }
+  function resetAllFilters() { resetWithStatus(); }
   $("resetFiltersBtn").addEventListener("click", resetAllFilters);
   if ($("resetLink")) $("resetLink").addEventListener("click", resetAllFilters);
+  if ($("showAllPlacesBtn")) $("showAllPlacesBtn").addEventListener("click", function () { resetWithStatus("all"); });
   $("retryLoadBtn").addEventListener("click", function () { location.reload(); });
 
   $("counterWant").addEventListener("click", function () {
-    state.myFilter = state.myFilter === "want" ? "none" : "want";
+    state.statusFilter = state.statusFilter === "want" ? "unvisited" : "want";
     invalidateHero(); renderAll();
   });
   $("counterBeen").addEventListener("click", function () {
-    state.myFilter = state.myFilter === "visited" ? "none" : "visited";
+    state.statusFilter = state.statusFilter === "visited" ? "unvisited" : "visited";
     invalidateHero(); renderAll();
   });
 
-  $("myPlacesBtn").addEventListener("click", function () {
+  function setMyPlacesOpen(open) {
     var pop = $("myPlacesPop");
-    pop.hidden = !pop.hidden;
-    $("myPlacesBtn").setAttribute("aria-expanded", String(!pop.hidden));
+    pop.hidden = !open;
+    pop.classList.toggle("open", open);
+    $("myPlacesBtn").setAttribute("aria-expanded", String(open));
+  }
+
+  $("myPlacesBtn").addEventListener("click", function () {
+    setMyPlacesOpen($("myPlacesPop").hidden);
     renderChrome();
   });
-  $("myPlacesClose").addEventListener("click", function () { $("myPlacesPop").hidden = true; });
+  $("myPlacesClose").addEventListener("click", function () { setMyPlacesOpen(false); });
 
   WB.Backup.bind(function (event, payload) {
     if (event === "exported") {
@@ -425,12 +455,12 @@ WB.App = (function () {
     }
   });
   $("showHiddenBtn").addEventListener("click", function () {
-    state.myFilter = state.myFilter === "hidden" ? "none" : "hidden";
+    state.showHidden = !state.showHidden;
     invalidateHero();
     renderAll();
   });
   if ($("hiddenToggle")) $("hiddenToggle").addEventListener("click", function () {
-    state.myFilter = state.myFilter === "hidden" ? "none" : "hidden";
+    state.showHidden = !state.showHidden;
     invalidateHero();
     renderAll();
   });

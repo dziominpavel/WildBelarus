@@ -65,7 +65,7 @@
           <button type="button" class="btn btn-aurora" id="exportBtn">Экспорт</button>
           <label class="btn file-btn" for="importFile">Импорт…</label>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
-          <button type="button" class="btn" id="showHiddenBtn">Только скрытые</button>
+          <button type="button" class="btn" id="showHiddenBtn" aria-pressed="false">Показать скрытые</button>
           <button type="button" class="btn" id="restoreSnapshotBtn" hidden>Откатить импорт</button>
         </div>
         <div class="import-preview" id="importPreview" hidden>
@@ -95,11 +95,12 @@
       </div>
 
       <div class="scenarios" id="scenarioBar" role="group" aria-label="Сценарии поездки">
-        <button type="button" class="scen-pill active" data-scenario="all">Всё</button>
+        <button type="button" class="scen-pill active" data-scenario="unvisited" aria-pressed="true" title="Показывать места, где вы ещё не были">Не был</button>
+        <button type="button" class="scen-pill" data-scenario="want" aria-pressed="false" title="Только отмеченные «хочу»">★ Хочу</button>
+        <button type="button" class="scen-pill" data-scenario="visited" aria-pressed="false" title="Только отмеченные «был»">✓ Был</button>
+        <button type="button" class="scen-pill" data-scenario="all" aria-pressed="false" title="Все места, включая отмеченные «был»">Все места</button>
         <button type="button" class="scen-pill" data-scenario="sunday" aria-pressed="false">☀ На воскресенье</button>
         <button type="button" class="scen-pill" data-scenario="near" aria-pressed="false">◎ До 100 км</button>
-        <button type="button" class="scen-pill" data-scenario="want" aria-pressed="false">★ Хочу</button>
-        <button type="button" class="scen-pill" data-scenario="been" aria-pressed="false">✓ Был</button>
       </div>
 
       <div class="adv-filters" id="filtersPanel">
@@ -142,6 +143,7 @@
         <h3>Ничего не найдено</h3>
         <p>Ослабьте фильтры или сбросьте их полностью.</p>
         <button type="button" class="btn btn-aurora" id="resetFiltersBtn">Сбросить фильтры</button>
+        <button type="button" class="btn" id="showAllPlacesBtn">Показать все места</button>
       </div>
     </div>
   </aside>
