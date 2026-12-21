@@ -1,0 +1,58 @@
+name: ci
+
+# Проверки репозитория: синтаксис JS, версия/changelog, экспорт слепка
+# для витрины и валидация OpenSpec (по аналогии с CI Benchmark).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Синтаксис JS
+        run: |
+          shopt -s globstar nullglob
+          for f in js/*.js; do
+            echo "=== $f ==="
+            node --check "$f"
+          done
+
+      - name: Версия и changelog
+        run: python scripts/check-version.py
+
+      - name: Экспорт слепка витрины
+        run: |
+          python tools/export_web.py --out "$RUNNER_TEMP/wb-mirror"
+          test -f "$RUNNER_TEMP/wb-mirror/version"
+          test "$(cat "$RUNNER_TEMP/wb-mirror/version")" = "$(cat version)"
+          test -f "$RUNNER_TEMP/wb-mirror/icon.png"
+          test -f "$RUNNER_TEMP/wb-mirror/data/brand/icon.png"
+          test -f "$RUNNER_TEMP/wb-mirror/data/places.json"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Установить OpenSpec
+        run: npm install -g @fission-ai/openspec@1.14.2
+
+      - name: Валидация OpenSpec
+        run: openspec validate --all
