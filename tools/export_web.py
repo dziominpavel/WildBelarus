@@ -122,6 +122,12 @@ def main() -> int:
             shutil.copy2(icon, out / icon_name)
             break
 
+    # Файл версии: сайт читает его в рантайме («version» рядом с index.html)
+    # и показывает номер в атрибуции карты — источник правды один.
+    version_file_src = ROOT / "version"
+    if version_file_src.exists():
+        shutil.copy2(version_file_src, out / "version")
+
     files = [p for p in out.rglob("*") if p.is_file()]
     total = sum(p.stat().st_size for p in files)
     print(f"экспорт WildBelarus: {len(files)} файлов, {total} Б -> {out}")

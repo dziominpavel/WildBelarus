@@ -215,6 +215,16 @@ WB.MapView = (function () {
 
     L.control.attribution({ position: "bottomright", prefix: '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>' }).addTo(map);
     map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Границы: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0)');
+    // Версия приложения: единственный источник — файл «version» в корне
+    // (его же копирует в слепок tools/export_web.py); вторая копия не держится.
+    fetch("version", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("version: HTTP " + r.status); return r.text(); })
+      .then(function (text) {
+        var version = text.trim();
+        var box = map.attributionControl.getContainer();
+        if (version && box) box.appendChild(document.createTextNode(" · WildBelarus v" + version));
+      })
+      .catch(function () { /* файл версии недоступен — атрибуция остаётся без номера */ });
 
     if (!map.getPane("wbBase")) {
       map.createPane("wbBase").style.zIndex = "340";

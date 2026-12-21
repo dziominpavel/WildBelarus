@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дикая Беларусь — Wild Belarus</title>
-<meta name="description" content="Места для поездок на выходные по Беларуси: заказники, озёра, замки и храмы. Где был, куда хочу.">
+<title>WildBelarus — куда поехать на выходные по Беларуси</title>
+<meta name="description" content="Места для поездок на выходные по Беларуси: заказники, озёра, замки и храмы. Что посмотреть, как добраться, сколько стоит и открыто ли в воскресенье.">
+<link rel="icon" type="image/png" href="data/brand/icon.png">
+<link rel="apple-touch-icon" href="data/brand/icon.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,16 +19,14 @@
   <div class="map-canvas" aria-label="Карта Беларуси">
     <div class="aurora-orb a1"></div>
     <div class="aurora-orb a2"></div>
+    <div class="map-watermark" aria-hidden="true">WildBelarus</div>
     <div id="map"></div>
   </div>
 
   <header class="top-dock">
     <div class="glass-pill brand-pill">
-      <div class="brand-orb"><div class="brand-orb-in">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-3.5l4 6H5.5l4-6H6l6-8z"/><path d="M12 17v4"/></svg>
-      </div></div>
-      <span class="brand-name">ДИКАЯ БЕЛАРУСЬ</span>
-      <span class="brand-badge">Атлас</span>
+      <span class="brand-logo-shine"><img class="brand-logo" src="data/brand/icon.png" alt="" width="34" height="34"></span>
+      <span class="brand-name" aria-label="WildBelarus"><span class="brand-name-in" data-text="WildBelarus" aria-hidden="true">WildBelarus</span></span>
     </div>
 
     <div class="glass-pill mode-switch" role="tablist" aria-label="Режим экрана">
@@ -124,7 +124,7 @@
       </div>
 
       <div class="deck-meta">
-        <div>Показано <b id="shownCount">0</b> из <b id="totalCount">0</b> · <span id="activeHint">режим «Атлас»</span></div>
+        <div>Показано <b id="shownCount">0</b> из <b id="totalCount">0</b> · <span id="activeHint">статус: не был</span></div>
         <span style="display:flex;gap:12px;align-items:center">
           <button type="button" class="btn-link" id="hiddenToggle" style="display:none" aria-pressed="false">Скрыто: 0</button>
           <button type="button" class="btn-link" id="resetLink" style="display:none">Сбросить</button>
@@ -154,7 +154,7 @@
   <div class="map-hover-card" id="mapHoverCard" hidden></div>
 
   <nav class="mobile-dock" aria-label="Навигация">
-    <button type="button" class="md-btn active" data-mobile="atlas">Атлас</button>
+    <button type="button" class="md-btn active" data-mobile="atlas">Места</button>
     <button type="button" class="md-btn" data-mobile="map">Карта</button>
     <button type="button" class="md-btn" data-mobile="filters">Фильтры</button>
   </nav>

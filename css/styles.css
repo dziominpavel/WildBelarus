@@ -98,6 +98,30 @@
   }
   .aurora-orb.a1 { background: #2dd4a8; top: -180px; right: 10%; }
   .aurora-orb.a2 { background: #4f8ef7; bottom: -200px; right: 26%; animation-delay: -9s; }
+  /* Фирменный водяной знак в пустой полосе над картой: контурные буквы,
+     едва заметные, статичные; на мобильной ширине отключён. */
+  .map-watermark {
+    position: absolute;
+    top: 78px;
+    left: 71%;
+    transform: translateX(-50%);
+    z-index: 0;
+    font-family: var(--font-ui);
+    font-size: clamp(72px, 8.4vw, 112px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(45, 212, 168, 0.07);
+    filter: blur(1px);
+    pointer-events: none;
+    user-select: none;
+  }
+  .viewport.mode-map .map-watermark { left: 50%; }
+  @media (max-width: 980px) {
+    .map-watermark { display: none; }
+  }
   @keyframes drift {
     from { transform: translate(0, 0) scale(1); }
     to { transform: translate(-45px, 30px) scale(1.08); }
@@ -131,59 +155,88 @@
   }
 
   .brand-pill {
-    padding: 7px 16px 7px 9px;
+    padding: 6px 14px 6px 7px;
     position: relative;
     overflow: hidden;
   }
-  .brand-pill::after {
-    content: "";
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #2dd4a8, #4f8ef7, #f4b45c, #b594f0, #2dd4a8);
-    background-size: 300% 100%;
-    animation: flow 12s linear infinite;
-    opacity: 0.9;
-  }
-  @keyframes flow {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
-  }
-  .brand-orb {
+  /* Иконка с зубром: блик и свечение в такт блику названия (те же 6,5 с
+     и кадры brand-shine, что у AppMarket) — один свет проходит по всей строке */
+  .brand-logo-shine {
+    position: relative;
+    display: block;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    background: conic-gradient(from 140deg, #2dd4a8, #4f8ef7, #9ad65a, #f4b45c, #2dd4a8);
-    display: grid;
-    place-items: center;
-    padding: 1.5px;
     flex: 0 0 auto;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border-spec);
+    animation: brand-glow 6.5s ease-in-out infinite;
   }
-  .brand-orb-in {
+  .brand-logo {
+    display: block;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    background: #0b1117;
-    display: grid;
-    place-items: center;
+    object-fit: cover;
+  }
+  .brand-logo-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(45, 212, 168, 0.28) 46%, rgba(190, 255, 235, 0.55) 50%, rgba(45, 212, 168, 0.28) 54%, transparent 62%);
+    background-size: 220% auto;
+    background-position: 120% 50%;
+    animation: brand-shine 6.5s ease-in-out infinite;
+  }
+  @keyframes brand-shine {
+    0% { background-position: 120% 50%; }
+    38% { background-position: -20% 50%; }
+    100% { background-position: -20% 50%; }
+  }
+  @keyframes brand-glow {
+    0% { filter: drop-shadow(0 0 0 rgba(45, 212, 168, 0)); }
+    19% { filter: drop-shadow(0 0 10px rgba(45, 212, 168, 0.45)); }
+    38% { filter: drop-shadow(0 0 0 rgba(45, 212, 168, 0)); }
+    100% { filter: drop-shadow(0 0 0 rgba(45, 212, 168, 0)); }
   }
   .brand-name {
-    font-family: var(--font-display);
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .brand-badge {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--aurora-1);
-    background: rgba(45, 212, 168, 0.12);
-    border: 1px solid rgba(45, 212, 168, 0.28);
-    border-radius: 999px;
-    padding: 2px 7px;
+  /* Градиент названия из цветов иконки (бирюза леса — синий озера —
+     зелень луга — закатный янтарь); перелив как hero-title у AppMarket.
+     Вес 700: в шрифтовой строке сайта Onest подключён до 700. */
+  .brand-name-in {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    background: repeating-linear-gradient(135deg, #2dd4a8 0%, #4f8ef7 12.5%, #9ad65a 25%, #f4b45c 37.5%, #2dd4a8 50%);
+    background-size: 200% 200%;
+    animation: brand-title-flow 10s linear infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @keyframes brand-title-flow {
+    from { background-position: 100% 100%; }
+    to { background-position: 0% 0%; }
+  }
+  /* блик поверх названия: второй слой того же текста (data-text) */
+  .brand-name-in::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: transparent;
+    background: linear-gradient(115deg, transparent 38%, rgba(45, 212, 168, 0.30) 46%, rgba(190, 255, 235, 0.65) 50%, rgba(45, 212, 168, 0.30) 54%, transparent 62%);
+    background-size: 220% auto;
+    background-position: 120% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: brand-shine 6.5s ease-in-out infinite;
   }
 
   .mode-switch {
@@ -1171,7 +1224,6 @@
   /* Responsive */
   @media (max-width: 980px) {
     .mode-switch, .map-hud-right, .stat-pill .lbl { display: none; }
-    .brand-badge { display: none; }
     .deck {
       left: 10px;
       right: 10px;
