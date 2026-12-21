@@ -1000,6 +1000,7 @@
   .st-btn.on-been { background: var(--been-bg); border-color: rgba(57,217,150,0.55); color: var(--been); }
 
   .been-inputs { margin-top: 10px; display: grid; grid-template-columns: 180px 1fr; gap: 8px; }
+  .been-wrap .link-quiet { margin-top: 8px; }
   .inp {
     width: 100%;
     border-radius: 11px;

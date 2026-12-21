@@ -175,7 +175,11 @@ WB.App = (function () {
   }
 
   function refreshDetailIfOpen(id) {
-    if (!$("detailBackdrop").hidden && state.selectedId === id) openDetail(id);
+    if ($("detailBackdrop").hidden || state.selectedId !== id) return;
+    var card = $("detailCard");
+    var st = card ? card.scrollTop : 0;
+    openDetail(id);
+    if (card) card.scrollTop = st;
   }
 
   function doHide(id, fromDetail) {
@@ -251,6 +255,16 @@ WB.App = (function () {
         store.setVisitedFields(id, d ? d.value : "", n ? n.value : "");
         renderAll(); refreshDetailIfOpen(id);
         showToast("Дата и заметка сохранены локально.");
+        return;
+      }
+      if (action === "toggle-visited-fields") {
+        var wrap = actionEl.closest(".been-wrap");
+        var fields = wrap && wrap.querySelector(".been-inputs");
+        if (fields) {
+          fields.hidden = !fields.hidden;
+          actionEl.textContent = fields.hidden ? "＋ Дата и заметка" : "Скрыть дату и заметку";
+          if (!fields.hidden) { var dEl = wrap.querySelector("#mDate"); if (dEl) dEl.focus({ preventScroll: true }); }
+        }
         return;
       }
       if (action === "photo-thumb") {

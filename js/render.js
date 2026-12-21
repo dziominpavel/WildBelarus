@@ -95,10 +95,11 @@ WB.Render = (function () {
 
     var beenInputs = "";
     if (mark.status === "visited") {
-      beenInputs = '<div class="been-inputs">' +
+      var hasVisitedData = !!(mark.visitedDate || mark.note);
+      beenInputs = '<div class="been-wrap"><button type="button" class="link-quiet" data-action="toggle-visited-fields">' + (hasVisitedData ? "Дата и заметка" : "＋ Дата и заметка") + '</button><div class="been-inputs"' + (hasVisitedData ? "" : " hidden") + '>' +
         '<input class="inp" id="mDate" type="date" value="' + WB.esc(mark.visitedDate || "") + '" aria-label="Дата посещения">' +
         '<input class="inp" id="mNote" type="text" maxlength="500" placeholder="Короткая заметка о поездке…" value="' + WB.esc(mark.note || "") + '" aria-label="Заметка о поездке">' +
-        "</div>";
+        "</div></div>";
     }
 
     var sources = (place.sources || []).map(function (s) {
@@ -118,9 +119,6 @@ WB.Render = (function () {
       thumbs = '<div class="m-thumbs">' + photos.map(function (ph, i) {
         return '<button type="button" class="' + (i === 0 ? "on" : "") + '" data-action="photo-thumb" data-src="' + WB.esc(ph.src) + '" aria-label="Фото ' + (i + 1) + '"><img src="' + WB.esc(ph.src) + '" alt="" loading="lazy"></button>';
       }).join("") + "</div>";
-      thumbs += '<div class="m-credits">Фото: ' + photos.map(function (ph) {
-        return ph.page ? '<a href="' + WB.esc(ph.page) + '" target="_blank" rel="noopener">' + WB.esc(ph.by) + " · " + WB.esc(ph.lic) + "</a>" : WB.esc(ph.by) + " · " + WB.esc(ph.lic);
-      }).join(" · ") + "</div>";
     }
 
     return '<div class="m-hero' + (photos.length ? " has-photo" : "") + '" style="--cat:' + cat.color + '">' + heroImg +
