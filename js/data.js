@@ -84,3 +84,30 @@ WB.artSVG = function (categoryKey) {
   }
   return '<svg class="art-bg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner + "</svg>";
 };
+
+WB.artSymbolSVG = function (categoryKey) {
+  var c = WB.CATEGORIES[categoryKey] || WB.CATEGORIES.zakaznik;
+  var col = c.color;
+  var inner = "";
+  var viewBox = "90 5 260 145";
+  if (categoryKey === "lake") {
+    viewBox = "-10 40 310 125";
+    inner = '<path d="M-10 60 Q70 30 150 60 T310 60 T440 60" fill="none" stroke="' + col + '" stroke-width="3.8"/><path d="M-10 92 Q70 62 150 92 T310 92 T440 92" fill="none" stroke="' + col + '" stroke-width="3.2"/><path d="M-10 124 Q70 94 150 124 T310 124 T440 124" fill="none" stroke="' + col + '" stroke-width="2.8"/>';
+  } else if (categoryKey === "estate") {
+    viewBox = "205 25 140 160";
+    inner = '<path d="M220 180 V95 A55 55 0 0 1 330 95 V180" fill="none" stroke="' + col + '" stroke-width="3"/><path d="M245 180 V102 A30 30 0 0 1 305 102 V180" fill="none" stroke="' + col + '" stroke-width="2.4"/>';
+  } else if (categoryKey === "temple") {
+    viewBox = "210 -5 180 190";
+    inner = '<circle cx="300" cy="80" r="24" fill="none" stroke="' + col + '" stroke-width="2.6"/><circle cx="300" cy="80" r="46" fill="none" stroke="' + col + '" stroke-width="2.2"/><circle cx="300" cy="80" r="72" fill="none" stroke="' + col + '" stroke-width="2" stroke-dasharray="5 6"/><path d="M300 8 V172" stroke="' + col + '" stroke-width="1.8"/>';
+  } else if (categoryKey === "museum") {
+    viewBox = "0 0 120 115";
+    var mcol = "#a9c8e4";
+    inner = '<path d="M8 42 L60 10 L112 42" fill="none" stroke="' + mcol + '" stroke-width="4.5" stroke-linejoin="round"/><path d="M4 50 H116" stroke="' + mcol + '" stroke-width="4.5"/><path d="M18 56 V90" stroke="' + mcol + '" stroke-width="4.5"/><path d="M42 56 V90" stroke="' + mcol + '" stroke-width="4.5"/><path d="M66 56 V90" stroke="' + mcol + '" stroke-width="4.5"/><path d="M90 56 V90" stroke="' + mcol + '" stroke-width="4.5"/><path d="M8 96 H112" stroke="' + mcol + '" stroke-width="4.5"/><path d="M18 105 H102" stroke="' + mcol + '" stroke-width="3.5"/>';
+  } else if (categoryKey === "volier") {
+    viewBox = "100 -5 270 190";
+    inner = '<circle cx="310" cy="70" r="52" fill="none" stroke="' + col + '" stroke-width="2.8"/><path d="M120 150 Q220 90 330 120" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-dasharray="4 8"/><circle cx="120" cy="150" r="4" fill="' + col + '"/><circle cx="220" cy="112" r="3.4" fill="' + col + '"/>';
+  } else {
+    inner = '<path d="M-20 140 C80 70 180 175 290 90 C350 45 390 70 430 40" fill="none" stroke="' + col + '" stroke-width="4"/><path d="M-20 112 C90 42 195 142 300 62 C360 18 400 45 430 18" fill="none" stroke="' + col + '" stroke-width="3.4"/><path d="M-20 82 C95 18 205 112 315 32" fill="none" stroke="' + col + '" stroke-width="2.8"/><circle cx="315" cy="58" r="36" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-dasharray="5 6"/>';
+  }
+  return '<svg class="art-symbol" viewBox="' + viewBox + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + inner + "</svg>";
+};

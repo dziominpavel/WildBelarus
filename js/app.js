@@ -253,6 +253,12 @@ WB.App = (function () {
         showToast("Дата и заметка сохранены локально.");
         return;
       }
+      if (action === "photo-thumb") {
+        var heroImgEl = document.querySelector(".m-hero-img");
+        if (heroImgEl) heroImgEl.src = actionEl.getAttribute("data-src");
+        document.querySelectorAll(".m-thumbs button").forEach(function (b) { b.classList.toggle("on", b === actionEl); });
+        return;
+      }
       if (action === "shuffle") {
         var next = WB.Filters.nextHeroCandidate(visible, state, store, hero ? hero.id : null);
         if (next) { state.heroOverrideId = next; renderAll(); }

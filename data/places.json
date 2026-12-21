@@ -108,6 +108,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/mir-zamok/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/mir-zamok/01.jpg",
+          "by": "Alexxx1979",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus_Mir_Mir_Castle_Complex_8101_2085.jpg"
+        },
+        {
+          "src": "data/photos/mir-zamok/02.jpg",
+          "by": "Szeder László",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:MirCastle2.JPG"
+        },
+        {
+          "src": "data/photos/mir-zamok/03.jpg",
+          "by": "denniss.mishchuk",
+          "lic": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mir14.JPG"
+        },
+        {
+          "src": "data/photos/mir-zamok/04.jpg",
+          "by": "Удзельник Павел Петро",
+          "lic": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%86%D0%BD%D1%82%D0%B5%D1%80%27%D0%B5%D1%80%D1%8B_%D0%9C%D1%96%D1%80%D1%81%D0%BA%D0%B0%D0%B3%D0%B0_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0.JPG"
+        },
+        {
+          "src": "data/photos/mir-zamok/05.jpg",
+          "by": "Torarne",
+          "lic": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Mir-Castle.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -165,6 +198,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/nesvizh-zamok/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/nesvizh-zamok/01.jpg",
+          "by": "Dmitry Gerasimov",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BC%D0%B0%D0%BA-%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D1%83_%D0%9D%D1%8F%D1%81%D1%8C%D0%B2%D1%96%D0%B6%D1%8B_%D0%B7%D0%BD%D1%83%D1%82%D1%80%D1%8B.jpg"
+        },
+        {
+          "src": "data/photos/nesvizh-zamok/02.jpg",
+          "by": "Rave",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nesvizh_Castle_2011.JPG"
+        },
+        {
+          "src": "data/photos/nesvizh-zamok/03.jpg",
+          "by": "Svetlana Besp",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nesvizh_castle_in_autumn.jpg"
+        },
+        {
+          "src": "data/photos/nesvizh-zamok/04.jpg",
+          "by": "Rave",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nesvizh_Castle_CoA.JPG"
+        },
+        {
+          "src": "data/photos/nesvizh-zamok/05.jpg",
+          "by": "sandexx",
+          "lic": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Castle_in_Nesvizh,_Belarus_-_panoramio.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -222,6 +288,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/lida-zamok/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/lida-zamok/01.jpg",
+          "by": "Rabbi Mendl",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:2024.07.17_LIDA_CASTLE_Lidski_zamak.jpg"
+        },
+        {
+          "src": "data/photos/lida-zamok/02.jpg",
+          "by": "Zala",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lida_zamek_01.jpg"
+        },
+        {
+          "src": "data/photos/lida-zamok/03.jpg",
+          "by": "Szeder László",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lida-Castle.JPG"
+        },
+        {
+          "src": "data/photos/lida-zamok/04.jpg",
+          "by": "Zala",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lida_zamek_04.jpg"
+        },
+        {
+          "src": "data/photos/lida-zamok/05.jpg",
+          "by": "Alexxx1979",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus_Lida_Castle_IMG_1570_2175.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -279,6 +378,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/kossovo-palace/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/kossovo-palace/01.jpg",
+          "by": "Чаховіч Уладзіслаў",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%B0%D0%B2%D0%B0._%D0%97%D0%B0%D0%BC%D0%B0%D0%BA_(15).jpg"
+        },
+        {
+          "src": "data/photos/kossovo-palace/02.jpg",
+          "by": "Zala",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Kos%C3%B3w_Pa%C5%82ac_Pus%C5%82owskich_01.jpg"
+        },
+        {
+          "src": "data/photos/kossovo-palace/03.jpg",
+          "by": "Чаховіч Уладзіслаў",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%B0%D0%B2%D0%B0._%D0%97%D0%B0%D0%BC%D0%B0%D0%BA_(56).jpg"
+        },
+        {
+          "src": "data/photos/kossovo-palace/04.jpg",
+          "by": "Чаховіч Уладзіслаў",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%B0%D0%B2%D0%B0._%D0%97%D0%B0%D0%BC%D0%B0%D0%BA_(59).jpg"
+        },
+        {
+          "src": "data/photos/kossovo-palace/05.jpg",
+          "by": "Оксана Кирсанова",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:KosauskiZamak001.Jpeg"
+        }
+      ],
       "demo": false
     },
     {
@@ -336,6 +468,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/belovezhskaya-pushcha/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/belovezhskaya-pushcha/01.jpg",
+          "by": "Charles J. Sharp",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:European_bison_(Bison_bonasus)_male_Bia%C5%82owieza.jpg"
+        },
+        {
+          "src": "data/photos/belovezhskaya-pushcha/02.jpg",
+          "by": "Rakoon",
+          "lic": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:7242_June_2021_in_Bia%C5%82owie%C5%BCa_Forest.jpg"
+        },
+        {
+          "src": "data/photos/belovezhskaya-pushcha/03.jpg",
+          "by": "Rakoon",
+          "lic": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:7245_June_2021_in_Bia%C5%82owie%C5%BCa_Forest.jpg"
+        },
+        {
+          "src": "data/photos/belovezhskaya-pushcha/04.jpg",
+          "by": "Rakoon",
+          "lic": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:7246_June_2021_in_Bia%C5%82owie%C5%BCa_Forest.jpg"
+        },
+        {
+          "src": "data/photos/belovezhskaya-pushcha/05.jpg",
+          "by": "Rakoon",
+          "lic": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:7249_June_2021_in_Bia%C5%82owie%C5%BCa_Forest.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -396,6 +561,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/gora-mayak-braslav/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/gora-mayak-braslav/01.jpg",
+          "by": "Chystakhvalau Uladzimir",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus,_Braslav_lakes,_Snudy_1.jpg"
+        },
+        {
+          "src": "data/photos/gora-mayak-braslav/02.jpg",
+          "by": "Chystakhvalau Uladzimir",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus,_Braslav_lakes,_Snudy_3.jpg"
+        },
+        {
+          "src": "data/photos/gora-mayak-braslav/03.jpg",
+          "by": "Chystakhvalau Uladzimir",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus,_Braslav_lakes,_Strusto_4.jpg"
+        },
+        {
+          "src": "data/photos/gora-mayak-braslav/04.jpg",
+          "by": "Chystakhvalau Uladzimir",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus,_Braslav_lakes,_Strusto_6.jpg"
+        },
+        {
+          "src": "data/photos/gora-mayak-braslav/05.jpg",
+          "by": "Chystakhvalau Uladzimir",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus,_Braslav_lakes,_Strusto_7.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -453,6 +651,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/sofia-polotsk/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/sofia-polotsk/01.jpg",
+          "by": "Vasilii Martynov",
+          "lic": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Modern_photos_of_Cathedral_of_Saint_Sophia_in_Polotsk.jpg"
+        },
+        {
+          "src": "data/photos/sofia-polotsk/02.jpg",
+          "by": "GAlexandrova",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:045._%D0%9F%D0%BE%D0%BB%D0%BE%D1%86%D0%BA._%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80.JPG"
+        },
+        {
+          "src": "data/photos/sofia-polotsk/03.jpg",
+          "by": "GAlexandrova",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:044._%D0%9F%D0%BE%D0%BB%D0%BE%D1%86%D0%BA._%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._%D0%9E%D1%80%D0%B3%D0%B0%D0%BD.JPG"
+        },
+        {
+          "src": "data/photos/sofia-polotsk/04.jpg",
+          "by": "Jurasikt",
+          "lic": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:BELARUS_-_POLOTSK_(%D0%9F%D0%BE%D0%BB%D0%B0%D1%86%D0%BA)._St_Sophia_cathedral..jpg"
+        },
+        {
+          "src": "data/photos/sofia-polotsk/05.jpg",
+          "by": "Da voli",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:St._Sophia_Cathedral_in_Polotsk_-_Miniature.JPG"
+        }
+      ],
       "demo": false
     },
     {
@@ -510,6 +741,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/berezinsky-zapovednik/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/berezinsky-zapovednik/01.jpg",
+          "by": "Xutpoctb",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Berezina_in_Berezinsky_reserve_at_spring.jpg"
+        },
+        {
+          "src": "data/photos/berezinsky-zapovednik/02.jpg",
+          "by": "Xutpoctb",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Great_Grey_Owl_Nest.jpg"
+        },
+        {
+          "src": "data/photos/berezinsky-zapovednik/03.jpg",
+          "by": "Dalibor",
+          "lic": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Kanal_-_Biarezinski_zapavednik.jpg"
+        },
+        {
+          "src": "data/photos/berezinsky-zapovednik/04.jpg",
+          "by": "Xutpoctb",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Forest_lake_in_berezinsly_reserve.jpg"
+        },
+        {
+          "src": "data/photos/berezinsky-zapovednik/05.jpg",
+          "by": "Dalibor",
+          "lic": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Balota_-_Biarezinski_zapavednik.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -563,6 +827,39 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/gomel-palace/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/gomel-palace/01.jpg",
+          "by": "Gomel-11",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A0%D1%83%D0%BC%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85_-_%D0%9F%D0%B0%D1%81%D0%BA%D0%B5%D0%B2%D0%B8%D1%87%D0%B5%D0%B9.JPG"
+        },
+        {
+          "src": "data/photos/gomel-palace/02.jpg",
+          "by": "Gomel-11",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A0%D1%83%D0%BC%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85-_%D0%9F%D0%B0%D1%81%D0%BA%D0%B5%D0%B2%D0%B8%D1%87%D0%B5%D0%B9.JPG"
+        },
+        {
+          "src": "data/photos/gomel-palace/03.jpg",
+          "by": "diluted88",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D1%96_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86%D0%B0%D0%B2%D0%B0-%D0%BF%D0%B0%D1%80%D0%BA%D0%B0%D0%B2%D1%8B_%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_..._Gomel_Palace_and_Park_Ensemble_-_panoramio.jpg"
+        },
+        {
+          "src": "data/photos/gomel-palace/04.jpg",
+          "by": "Andrey S",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A0%D1%83%D0%BC%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85_%E2%80%94_%D0%9F%D0%B0%D1%81%D0%BA%D0%B5%D0%B2%D0%B8%D1%87%D0%B5%D0%B9(%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C).jpg"
+        },
+        {
+          "src": "data/photos/gomel-palace/05.jpg",
+          "by": "Andrey S",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A0%D1%83%D0%BC%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85_%E2%80%94_%D0%9F%D0%B0%D1%81%D0%BA%D0%B5%D0%B2%D0%B8%D1%87%D0%B5%D0%B9(%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F)_%D0%93%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C.jpg"
+        }
+      ],
       "demo": false
     },
     {
@@ -619,6 +916,33 @@
         }
       ],
       "photo": null,
+      "tilePhoto": "data/photos/zhilichi-palace/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/zhilichi-palace/01.jpg",
+          "by": "Andrey Kukharenko from Gomel, Belarus",
+          "lic": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D0%BB%D0%B8%D1%87%D0%B8._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2,_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_DJI_0434-HDR_(51395809196).jpg"
+        },
+        {
+          "src": "data/photos/zhilichi-palace/02.jpg",
+          "by": "Andrey Kukharenko from Gomel, Belarus",
+          "lic": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D0%BB%D0%B8%D1%87%D0%B8._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2,_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_DJI_0424-HDR_(51396543349).jpg"
+        },
+        {
+          "src": "data/photos/zhilichi-palace/03.jpg",
+          "by": "Andrey Kukharenko from Gomel, Belarus",
+          "lic": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D0%BB%D0%B8%D1%87%D0%B8._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2,_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_DJI_0419-HDR_(51396820925).jpg"
+        },
+        {
+          "src": "data/photos/zhilichi-palace/04.jpg",
+          "by": "Andrey Kukharenko from Gomel, Belarus",
+          "lic": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D0%BB%D0%B8%D1%87%D0%B8._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2,_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_DJI_0439-HDR_(51396543269).jpg"
+        }
+      ],
       "demo": false
     }
   ]
