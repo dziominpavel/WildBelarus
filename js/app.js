@@ -182,6 +182,55 @@ WB.App = (function () {
     if (card) card.scrollTop = st;
   }
 
+  function closeCalendars(except) {
+    document.querySelectorAll(".cal-pop").forEach(function (pop) {
+      if (pop === except) return;
+      pop.hidden = true;
+      var pk = pop.closest(".date-picker");
+      var tr = pk && pk.querySelector(".date-trigger");
+      if (tr) tr.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function calViewOf(picker) {
+    var parts = (picker.getAttribute("data-view") || "").split("-");
+    var y = +parts[0], m = +parts[1];
+    if (!y || !m || m < 1 || m > 12) { var t = new Date(); y = t.getFullYear(); m = t.getMonth() + 1; }
+    return { y: y, m: m };
+  }
+
+  function renderCalGrid(picker) {
+    var v = calViewOf(picker);
+    var hidden = picker.querySelector("#mDate");
+    picker.querySelector(".cal-title").textContent = WB.Render.calMonthTitle(v.y, v.m);
+    picker.querySelector(".cal-grid").innerHTML = WB.Render.calendarGridHTML(v.y, v.m, hidden ? hidden.value : "");
+    var foot = picker.querySelector(".cal-foot");
+    if (foot) {
+      foot.innerHTML = '<button type="button" class="cal-foot-btn" data-action="cal-today">Сегодня</button>' +
+        (hidden && hidden.value ? '<button type="button" class="cal-foot-btn" data-action="cal-clear">Сбросить</button>' : "");
+    }
+  }
+
+  function setCalDate(picker, iso) {
+    var hidden = picker.querySelector("#mDate");
+    if (!hidden) return;
+    hidden.value = iso || "";
+    hidden.dispatchEvent(new Event("change", { bubbles: true }));
+    var val = picker.querySelector(".date-trigger-val");
+    if (val) {
+      val.textContent = iso ? WB.Render.formatTriggerDate(iso) : "Выбрать дату";
+      val.classList.toggle("is-empty", !iso);
+      val.classList.remove("pulse");
+      void val.offsetWidth;
+      val.classList.add("pulse");
+    }
+    if (iso) picker.setAttribute("data-view", iso.split("-")[0] + "-" + (+iso.split("-")[1]));
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeCalendars();
+  });
+
   function doHide(id, fromDetail) {
     var prev = Object.assign({}, store.get(id));
     store.setHidden(id, true);
@@ -217,6 +266,7 @@ WB.App = (function () {
   }
 
   document.addEventListener("click", function (ev) {
+    if (!ev.target.closest(".date-picker")) closeCalendars();
     var actionEl = ev.target.closest("[data-action]");
     if (actionEl) {
       var action = actionEl.getAttribute("data-action");
@@ -255,6 +305,53 @@ WB.App = (function () {
         store.setVisitedFields(id, d ? d.value : "", n ? n.value : "");
         renderAll(); refreshDetailIfOpen(id);
         showToast("Дата и заметка сохранены локально.");
+        return;
+      }
+      if (action === "toggle-calendar") {
+        var picker = actionEl.closest(".date-picker");
+        var pop = picker && picker.querySelector(".cal-pop");
+        if (pop) {
+          var willOpen = pop.hidden;
+          closeCalendars();
+          pop.hidden = !willOpen;
+          actionEl.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          if (willOpen) {
+            var rect = picker.getBoundingClientRect();
+            pop.classList.toggle("up", rect.bottom + 360 > window.innerHeight);
+            renderCalGrid(picker);
+          }
+        }
+        return;
+      }
+      if (action === "cal-prev" || action === "cal-next") {
+        var pk = actionEl.closest(".date-picker");
+        if (pk) {
+          var v = calViewOf(pk);
+          v.m += action === "cal-prev" ? -1 : 1;
+          if (v.m < 1) { v.m = 12; v.y--; }
+          if (v.m > 12) { v.m = 1; v.y++; }
+          pk.setAttribute("data-view", v.y + "-" + v.m);
+          renderCalGrid(pk);
+        }
+        return;
+      }
+      if (action === "cal-day") {
+        var pk2 = actionEl.closest(".date-picker");
+        if (pk2) { setCalDate(pk2, actionEl.getAttribute("data-date")); closeCalendars(); }
+        return;
+      }
+      if (action === "cal-today") {
+        var pk3 = actionEl.closest(".date-picker");
+        if (pk3) {
+          var tn = new Date();
+          setCalDate(pk3, tn.getFullYear() + "-" + ("0" + (tn.getMonth() + 1)).slice(-2) + "-" + ("0" + tn.getDate()).slice(-2));
+          closeCalendars();
+        }
+        return;
+      }
+      if (action === "cal-clear") {
+        var pk4 = actionEl.closest(".date-picker");
+        if (pk4) { setCalDate(pk4, ""); closeCalendars(); }
         return;
       }
       if (action === "toggle-visited-fields") {

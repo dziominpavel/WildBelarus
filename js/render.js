@@ -1,5 +1,7 @@
 WB.Render = (function () {
   var EYE_OFF_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7-1.2 2-3.2 4.6-6.2 6a9 9 0 0 1-3.8.8M6.6 6.9C4.2 8.5 2.7 10.6 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  var CAL_SVG = '<svg class="cal-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  var CHEV_SVG = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
   function sunClass(place) {
     if (place.sunday === "open") return "sun-open";
@@ -77,6 +79,50 @@ WB.Render = (function () {
     return "https://yandex.by/maps/?rtext=~" + encodeURIComponent(lat + "," + lng) + "&rtt=auto";
   }
 
+  function calPad(n) { return (n < 10 ? "0" : "") + n; }
+  function calISO(y, m, d) { return y + "-" + calPad(m) + "-" + calPad(d); }
+  function calParse(iso) {
+    if (!iso) return null;
+    var p = String(iso).split("-");
+    if (p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d };
+  }
+  var MONTHS_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  var MONTHS_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  function calMonthTitle(y, m) {
+    return MONTHS_NOM[m - 1] + " " + y;
+  }
+  function formatTriggerDate(iso) {
+    var p = calParse(iso);
+    if (!p) return "";
+    var wd = new Date(p.y, p.m - 1, p.d).toLocaleDateString("ru-RU", { weekday: "short" }).replace(".", "");
+    return p.d + " " + MONTHS_GEN[p.m - 1] + " " + p.y + " · " + wd;
+  }
+  function calendarGridHTML(y, m, selectedISO) {
+    var first = new Date(y, m - 1, 1);
+    var offset = (first.getDay() + 6) % 7;
+    var daysIn = new Date(y, m, 0).getDate();
+    var prevDays = new Date(y, m - 1, 0).getDate();
+    var now = new Date();
+    var todayISO = calISO(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    var html = "";
+    for (var i = 0; i < 42; i++) {
+      var dayNum, dy = y, dm = m, cls = "";
+      if (i < offset) { dayNum = prevDays - offset + 1 + i; dm = m - 1; if (dm < 1) { dm = 12; dy = y - 1; } cls += " is-out"; }
+      else if (i >= offset + daysIn) { dayNum = i - offset - daysIn + 1; dm = m + 1; if (dm > 12) { dm = 1; dy = y + 1; } cls += " is-out"; }
+      else dayNum = i - offset + 1;
+      var iso = calISO(dy, dm, dayNum);
+      var dow = new Date(dy, dm - 1, dayNum).getDay();
+      if (dow === 0 || dow === 6) cls += " is-weekend";
+      if (iso === todayISO) cls += " is-today";
+      if (iso === selectedISO) cls += " is-selected";
+      html += '<button type="button" class="cal-day' + cls + '" style="--i:' + i + '" data-action="cal-day" data-date="' + iso + '" aria-label="' + iso + '">' + dayNum + "</button>";
+    }
+    return html;
+  }
+
   function detailHTML(place, mark) {
     var catKey = (place.categories && place.categories[0]) || "zakaznik";
     var cat = WB.CATEGORIES[catKey] || WB.CATEGORIES.zakaznik;
@@ -96,8 +142,24 @@ WB.Render = (function () {
     var beenInputs = "";
     if (mark.status === "visited") {
       var hasVisitedData = !!(mark.visitedDate || mark.note);
+      var selISO = mark.visitedDate || "";
+      var selParts = calParse(selISO);
+      var nowD = new Date();
+      var viewY = selParts ? selParts.y : nowD.getFullYear();
+      var viewM = selParts ? selParts.m : nowD.getMonth() + 1;
+      var calHead = '<div class="cal-head"><button type="button" class="cal-nav" data-action="cal-prev" aria-label="Предыдущий месяц">‹</button><div class="cal-title">' + calMonthTitle(viewY, viewM) + '</div><button type="button" class="cal-nav" data-action="cal-next" aria-label="Следующий месяц">›</button></div>';
+      var calWeek = '<div class="cal-week">' + ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(function (w) { return "<span>" + w + "</span>"; }).join("") + "</div>";
+      var picker = '<div class="date-picker" data-view="' + viewY + "-" + viewM + '">' +
+        '<input type="date" id="mDate" class="date-hidden" value="' + WB.esc(selISO) + '" aria-label="Дата посещения">' +
+        '<button type="button" class="date-trigger" data-action="toggle-calendar" aria-haspopup="true" aria-expanded="false">' + CAL_SVG +
+        '<span class="date-trigger-val' + (selISO ? "" : " is-empty") + '">' + (selISO ? WB.esc(formatTriggerDate(selISO)) : "Выбрать дату") + "</span>" + CHEV_SVG + "</button>" +
+        '<div class="cal-pop" hidden>' + calHead + calWeek +
+        '<div class="cal-grid">' + calendarGridHTML(viewY, viewM, selISO) + "</div>" +
+        '<div class="cal-foot"><button type="button" class="cal-foot-btn" data-action="cal-today">Сегодня</button>' +
+        (selISO ? '<button type="button" class="cal-foot-btn" data-action="cal-clear">Сбросить</button>' : "") +
+        "</div></div></div>";
       beenInputs = '<div class="been-wrap"><button type="button" class="link-quiet" data-action="toggle-visited-fields">' + (hasVisitedData ? "Дата и заметка" : "＋ Дата и заметка") + '</button><div class="been-inputs"' + (hasVisitedData ? "" : " hidden") + '>' +
-        '<input class="inp" id="mDate" type="date" value="' + WB.esc(mark.visitedDate || "") + '" aria-label="Дата посещения">' +
+        picker +
         '<input class="inp" id="mNote" type="text" maxlength="500" placeholder="Короткая заметка о поездке…" value="' + WB.esc(mark.note || "") + '" aria-label="Заметка о поездке">' +
         "</div></div>";
     }
@@ -188,5 +250,5 @@ WB.Render = (function () {
     }).join("");
   }
 
-  return { tileHTML: tileHTML, renderTiles: renderTiles, detailHTML: detailHTML, routeURL: routeURL, buildChips: buildChips, buildLegend: buildLegend, sundayBadge: sundayBadge };
+  return { tileHTML: tileHTML, renderTiles: renderTiles, detailHTML: detailHTML, routeURL: routeURL, buildChips: buildChips, buildLegend: buildLegend, sundayBadge: sundayBadge, calendarGridHTML: calendarGridHTML, calMonthTitle: calMonthTitle, formatTriggerDate: formatTriggerDate };
 })();
