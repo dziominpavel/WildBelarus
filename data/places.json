@@ -983,6 +983,287 @@
         }
       ],
       "demo": false
+    },
+    {
+      "id": "narochansky-park",
+      "title": "Нарочь и Голубые озёра",
+      "subtitle": "Нацпарк «Нарочанский» · к.п. Нарочь",
+      "region": "minsk-oblast",
+      "district": "Мядельский район",
+      "categories": ["lake", "zakaznik"],
+      "features": ["ecotrail", "viewpoint"],
+      "coords": [54.91027, 26.70691],
+      "distanceMinskKm": 151,
+      "driveMinskMin": 140,
+      "sunday": "open",
+      "bestSeasons": ["spring", "summer", "autumn", "winter"],
+      "blocks": {
+        "what": [
+          "Озеро Нарочь — самое большое в Беларуси (79,6 км²): песчаные пляжи, сосновые боры и курортный посёлок на берегу",
+          "Экотропа «Голубые озёра» у д. Ольшево: маршруты 4 и 7 км, озёра Глубля и Глубелька, смотровая «Лысая гора»",
+          "Десятки озёр нацпарка, минеральные источники и дендросад у д. Никольцы между Нарочью и Мястро",
+          "Санатории и базы отдыха посёлка — ночёвка прямо у озера"
+        ],
+        "how": [
+          "~151 км от Минска, ~2–2,5 ч на машине: Р58 через Мядель (альтернатива — Р28 через Молодечно)",
+          "От посёлка Нарочь до входа на экотропу у Ольшево — ещё ~40 км; без машины удобнее экскурсия парка",
+          "Прямым автобусом Минск — Нарочь; железной дороги до озера нет"
+        ],
+        "price": [
+          "Экотропа «Голубые озёра» самостоятельно: 5 BYN, скидок нет (билет покупают онлайн по QR/ЕРИП — уточняйте перед выездом)",
+          "Дендросад: 10 BYN взрослый, 5 BYN дети до 16 лет (данные сентября 2026)",
+          "Автобусно-пешеходная экскурсия «Путешествие в природу» (4 ч, 3 км пешком): цену уточняйте в отделе туризма парка, +375 (1797) 2-98-07",
+          "Отдел туризма нацпарка: пн–пт 8:00–13:00, 14:00–17:00"
+        ],
+        "when": [
+          "Май–сентябрь: пляжи, экотропа и леса; осенью — тишина и золото сосен у воды",
+          "В воскресенье территория парка и экотропа доступны самостоятельно; экскурсию бронируют заранее по будням"
+        ],
+        "important": [
+          "Объекты парка разбросаны вокруг озёр, у каждого свой вход, — закладывайте переезды между озером, экотропой и дендросадом",
+          "По экотропе ходят только по обозначенным маршрутам; вход у Ольшево — 54.960451, 26.361573, нужна удобная обувь для холмистой местности"
+        ]
+      },
+      "verifiedAt": "2026-12-21",
+      "sources": [
+        {
+          "title": "Нацпарк «Нарочанский»: цены на экотуризм",
+          "url": "https://narochpark.by/czeny/ekoturizm/"
+        },
+        {
+          "title": "Нацпарк «Нарочанский»: экотропа «Голубые озера»",
+          "url": "https://narochpark.by/uslugi/ekotropa-golubye-ozera/"
+        },
+        {
+          "title": "Travelbelka: Нарочь — нацпарк, цены, дендросад (сверено 09.2026)",
+          "url": "https://travelbelka.ru/ekskursii/mesta/naroch/"
+        }
+      ],
+      "photo": null,
+      "tilePhoto": "data/photos/narochansky-park/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/narochansky-park/01.jpg",
+          "by": "Zedlik",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nara%C4%8D_-_4.jpg"
+        },
+        {
+          "src": "data/photos/narochansky-park/02.jpg",
+          "by": "Владислав Алексеевец",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%9D%D0%B0%D1%80%D0%BE%D1%87%D1%8C_%D0%B6%D0%B0%D1%80%D0%BA%D0%B8%D0%BC_%D0%BB%D0%B5%D1%82%D0%BE%D0%BC.jpg"
+        },
+        {
+          "src": "data/photos/narochansky-park/03.jpg",
+          "by": "Zedlik",
+          "lic": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nara%C4%8D_-_6.jpg"
+        },
+        {
+          "src": "data/photos/narochansky-park/04.jpg",
+          "by": "Vitaly Zdanevich",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belarus-naroch--sunset.jpg"
+        },
+        {
+          "src": "data/photos/narochansky-park/05.jpg",
+          "by": "Alexandra Apelinskaya",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:At_the_edge_of_eternity.jpg"
+        }
+      ],
+      "demo": false
+    },
+    {
+      "id": "pripyatsky-park",
+      "title": "Нацпарк «Припятский»",
+      "subtitle": "Музей природы и сафари-парк · Лясковичи",
+      "region": "gomel-oblast",
+      "district": "Петриковский район",
+      "categories": ["zakaznik", "museum"],
+      "features": ["ecotrail"],
+      "coords": [52.117084, 28.159404],
+      "distanceMinskKm": 252,
+      "driveMinskMin": 220,
+      "sunday": "open",
+      "bestSeasons": ["spring", "summer", "autumn"],
+      "blocks": {
+        "what": [
+          "«Белорусская Амазония»: пойменные дубравы, болота и дикая Припять; весной разлив превращает луга в огромное «море Геродота»",
+          "Музей природы в Лясковичах: флора и фауна парка, где обитает почти 88% видов птиц Беларуси",
+          "Сафари-парк: экскурсия на транспорте нацпарка по демонстрационной площадке с животными",
+          "Музей под открытым небом в Лясковичах — быт и промыслы полешуков; рядом туркомплексы «Лясковичи», «Сосны» и «Туров»"
+        ],
+        "how": [
+          "~252 км от Минска, ~3,5–4 ч: Р23 через Слуцк и Микашевичи, далее на Петриков и Лясковичи",
+          "Без машины — автобусом до Петрикова, Житковичей или Микашевичей, далее трансфер или такси до Лясковичей",
+          "Это выезд на два дня: ночёвка в туркомплексах парка или в Петрикове/Турове"
+        ],
+        "price": [
+          "Музей природы: 10 BYN взрослый, 8 BYN детский (6–16 лет); прейскурант парка от 01.12.2026",
+          "Сафари-парк на транспорте парка: 30 BYN взрослый, 25 BYN детский (3–16 лет)",
+          "Экскурсовод в музее: 20 BYN за группу до 10 человек, 35 BYN до 20, 50 BYN свыше 20",
+          "Музей природы: ежедневно 8:30–17:30, без выходных"
+        ],
+        "when": [
+          "Апрель–май: разлив Припяти и птицы; лето и осень — сафари, музей и луга",
+          "В воскресенье музей работает в обычном режиме; сафари и экскурсии лучше заказывать заранее"
+        ],
+        "important": [
+          "Территория нацпарка режимная: по лесам и болотам ходят по оборудованным маршрутам и с гидом, вглубь заповедной зоны самостоятельно не уходят",
+          "Цены и расписание сафари сверяйте на npp.by перед выездом — прейскурант обновляют"
+        ]
+      },
+      "verifiedAt": "2026-12-21",
+      "sources": [
+        {
+          "title": "Прейскурант цен ГПУ НП «Припятский»",
+          "url": "https://www.npp.by/about_national_park/price-list/"
+        },
+        {
+          "title": "НП «Припятский»: прейскурант «Музей природы» и «Сафари-парк» (от 01.12.2026)",
+          "url": "https://www.npp.by/Price_new/tourist/Tur_Muzei_Prirody_v04.pdf"
+        },
+        {
+          "title": "НП «Припятский»: Музей природы в аг. Лясковичи",
+          "url": "https://www.npp.by/services/muzey-prirody/"
+        }
+      ],
+      "photo": null,
+      "tilePhoto": "data/photos/pripyatsky-park/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/pripyatsky-park/01.jpg",
+          "by": "Tassia24",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%B3,_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%22%D0%9F%D1%80%D0%B8%D0%BF%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D0%B9%22.jpg"
+        },
+        {
+          "src": "data/photos/pripyatsky-park/02.jpg",
+          "by": "Tassia24",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BE%D0%B5_%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BE,_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%22%D0%9F%D1%80%D0%B8%D0%BF%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D0%B9%22.jpg"
+        },
+        {
+          "src": "data/photos/pripyatsky-park/03.jpg",
+          "by": "Tassia24",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BE%D0%B5_%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BE_%D1%81_%22%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%22_%D0%BB%D0%B5%D1%81%D0%B0_(%D0%BF%D0%B5%D1%81%D1%87%D0%B0%D0%BD%D0%BE%D0%B9_%D0%B4%D1%8E%D0%BD%D1%8B)._%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%22%D0%9F%D1%80%D0%B8%D0%BF%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D0%B9.jpg"
+        },
+        {
+          "src": "data/photos/pripyatsky-park/04.jpg",
+          "by": "Tassia24",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%81%D1%87%D0%B0%D0%BD%D0%B0%D1%8F_%D0%B4%D1%8E%D0%BD%D0%B0_%D1%81%D1%80%D0%B5%D0%B4%D0%B8_%D0%B2%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE_%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%B0,_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%22%D0%9F%D1%80%D0%B8%D0%BF%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D0%B9%22.jpg"
+        },
+        {
+          "src": "data/photos/pripyatsky-park/05.jpg",
+          "by": "Tassia24",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%BF%D1%80%D0%B8%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B5%D1%82%D1%81%D1%8F._%D0%97%D0%B0%D0%BB%D0%B8%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BB%D1%83%D0%B3_%D0%B2_%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5_%22%D0%9F%D1%80%D0%B8%D0%BF%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D0%B9%22.jpg"
+        }
+      ],
+      "demo": false
+    },
+    {
+      "id": "polesye-zapovednik",
+      "title": "Полесский радиационно-экологический заповедник",
+      "subtitle": "Зона отчуждения ЧАЭС · только по заявке",
+      "region": "gomel-oblast",
+      "district": "Хойникский район",
+      "categories": ["zakaznik"],
+      "features": [],
+      "coords": [51.887564, 29.965008],
+      "distanceMinskKm": 330,
+      "driveMinskMin": 275,
+      "sunday": "closed",
+      "bestSeasons": ["spring", "summer", "autumn"],
+      "blocks": {
+        "what": [
+          "Белорусский сектор зоны отчуждения ЧАЭС: более 216 тыс. га лесов, болот и рек, возвращённых природе после 1986 года",
+          "Отселенные деревни маршрута — Погонное, Оревичи, Дёрновичи: дома, улицы и памятные камни без жителей",
+          "Конеферма с лошадьми Пржевальского, пасека заповедника и музей у КПП «Бабчин»",
+          "Смотровые вышки у Красноселья и КПП — вид на опустевшие улицы и леса зоны"
+        ],
+        "how": [
+          "~330 км от Минска, ~4,5 ч: М4/М5 в сторону Гомеля, далее Р31/Р35 на Хойники",
+          "Администрация заповедника: г. Хойники, ул. Терешковой, 7 — сюда приезжают к 8:30 в согласованный день экскурсии",
+          "На своей машине по зоне не ездят: только транспорт заповедника в сопровождении сотрудника"
+        ],
+        "price": [
+          "Экскурсия платная и считается за всю группу: маршруты №1–2 (150–170 км, 7 часов) — 569–588 BYN за группу до 10 человек, 840–876 BYN за 11–23 человека",
+          "Короткий маршрут (70 км, 4 часа): 296 BYN за группу до 15 человек",
+          "Дополнительно оплачиваются радиометрический и дозиметрический контроль и оформление пропусков — актуальный прейскурант на zapovednik.by",
+          "Через турфирмы из Минска выходит дороже — от ~355 BYN с человека (сверено 11.2026)"
+        ],
+        "when": [
+          "Посещение — только в согласованную дату, с 8:30 до 16:30: заявку рассматривают от 5 до 10 дней",
+          "Воскресенье — закрыто: без одобренной заявки и пропуска приехать нельзя, детей до 18 лет не пускают",
+          "Маршруты длятся 4–7 часов и дольше; в будни записаться проще — на выходные места разбирают заранее"
+        ],
+        "important": [
+          "Это особый режимный объект, а не парк для самостоятельной прогулки: заявку шлют на travel@zapovednik.by — цель и дата визита, список участников с паспортными данными, контакты, род занятий, номер маршрута и подтверждение отсутствия медицинских противопоказаний",
+          "К заявке прилагают сканкопии паспортов для пропуска в зону отчуждения; недостоверные данные — отказ",
+          "В день визита — к 8:30 в администрацию в Хойниках (ул. Терешковой, 7): договор, оплата, пропуск; паспорт при себе обязателен",
+          "Внутри зоны — только с сопровождающим сотрудником и на транспорте заповедника, выходить разрешено лишь в обозначенных точках маршрута",
+          "Полноформатная экскурсия даёт дозу облучения примерно как час полёта на самолёте — по оценке самого заповедника"
+        ]
+      },
+      "verifiedAt": "2026-12-21",
+      "sources": [
+        {
+          "title": "Полесский заповедник: порядок посещения",
+          "url": "https://zapovednik.by/napravleniya-deyatelnosti/ekskursii/poryadok-poseshcheniya"
+        },
+        {
+          "title": "Полесский заповедник: стоимость услуг",
+          "url": "https://zapovednik.by/napravleniya-deyatelnosti/ekskursii/stoimost-uslug"
+        },
+        {
+          "title": "Полесский заповедник: экскурсии и маршруты",
+          "url": "https://zapovednik.by/napravleniya-deyatelnosti/ekskursii/"
+        },
+        {
+          "title": "Гид по Полесскому заповеднику: маршруты и цены 2026 (сверено 30.11.2026)",
+          "url": "https://gorodivo.ru/khoiniki/"
+        }
+      ],
+      "photo": null,
+      "tilePhoto": "data/photos/polesye-zapovednik/01-tile.jpg",
+      "photos": [
+        {
+          "src": "data/photos/polesye-zapovednik/01.jpg",
+          "by": "Budgawl",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Dziornavichy_PSRER_village_sign_and_radiation_warning_2025-04-28.jpg"
+        },
+        {
+          "src": "data/photos/polesye-zapovednik/02.jpg",
+          "by": "Menx74",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%B5%D1%80%D0%B8%D0%B6%D1%8C%D0%B5,_7.jpg"
+        },
+        {
+          "src": "data/photos/polesye-zapovednik/03.jpg",
+          "by": "Budgawl",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Krasnoselye_PSRER_Aerial_view_of_abandoned_village_2026-04-22.jpg"
+        },
+        {
+          "src": "data/photos/polesye-zapovednik/04.jpg",
+          "by": "Budgawl",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Abandoned_school_Dernovichi.jpg"
+        },
+        {
+          "src": "data/photos/polesye-zapovednik/05.jpg",
+          "by": "Budgawl",
+          "lic": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Abandoned_school_gymnasium_Dernovichi_moss_floor_Polesie_Reserve.jpg"
+        }
+      ],
+      "demo": false
     }
   ]
 }
